@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+build/
+dist/
+# reports you generate locally
+*-report/
+# never commit captures from a real site: only the synthetic demo belongs here
+*.pcap
+*.pcapng
+*.cap
+*.pcap.gz
+!samples/demo-water-plant.pcap
+!pcap2inventory/data/demo-water-plant.pcap

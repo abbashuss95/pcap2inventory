@@ -1,0 +1,7 @@
+id,name,level,purpose,subnets,asset_count,assets,target_sl,notes
+Z1,Basic control,1,Controllers and field devices that run the physical process (Purdue levels 0-1).,192.168.10.0/24,7,"A005 plc-intake, A006 plc-filter, A007 plc-pump, A008 rio-filter, A009 rtu-reservoir, A018 et200sp-intake, A019 sw-core-01",,
+Z2,Building automation,1,"Building management controllers and their workstation (HVAC, lighting, access).",192.168.40.0/24,2,"A013 bas-ctrl-01, A014 bas-ws-01",,
+Z3,Supervisory control,2,"HMIs, SCADA servers and engineering workstations that watch and change the process (level 2).",192.168.20.0/24,3,"A010 hmi-01, A011 hmi-02, A012 ews-01",,
+Z4,Site operations,3,"Historians, OPC/data servers and site infrastructure services (level 3).",172.16.30.0/24,2,"A004 hist-01, A003 dc-01",,
+Z5,Enterprise IT,4,Business IT systems (level 4). Normally reaches OT only through a DMZ.,10.0.50.0/24,2,"A001 LAPTOP-OPS07, A002 10.0.50.40",,
+Z6,External / internet,5,Addresses outside the site. Not a zone you own.,,2,"A015 203.0.113.10, A016 203.0.113.80",,

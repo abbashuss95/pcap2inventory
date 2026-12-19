@@ -1,0 +1,13 @@
+{
+  "name": "pcap2inventory",
+  "image": "mcr.microsoft.com/devcontainers/python:3.12",
+  "postCreateCommand": "pip install -e '.[dev]' && pcap2inventory demo -o demo-report",
+  "customizations": {
+    "vscode": {
+      "extensions": ["ms-python.python"]
+    },
+    "codespaces": {
+      "openFiles": ["README.md", "demo-report/report.md"]
+    }
+  }
+}
