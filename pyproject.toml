@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pcap2inventory"
+version = "0.1.0"
+description = "Turn a capture from an OT network into an asset inventory and a draft IEC 62443 zones-and-conduits model"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+keywords = ["OT security", "ICS", "SCADA", "asset inventory", "IEC 62443", "zones and conduits", "pcap",
+            "Modbus", "S7comm", "DNP3", "EtherNet/IP", "BACnet", "OPC UA", "passive discovery"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "License :: OSI Approved :: MIT License",
+  "Topic :: Security",
+  "Topic :: System :: Networking :: Monitoring",
+  "Intended Audience :: Information Technology",
+  "Environment :: Console",
+]
+dependencies = ["openpyxl>=3.1"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7", "ruff>=0.4"]
+
+[project.scripts]
+pcap2inventory = "pcap2inventory.cli:main"
+
+[tool.setuptools]
+packages = ["pcap2inventory", "pcap2inventory.protocols", "pcap2inventory.report"]
+
+[tool.setuptools.package-data]
+pcap2inventory = ["data/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["E501"]  # long human-readable strings (descriptions, CSS) are kept on one line
+
+[tool.ruff.lint.isort]
+known-first-party = ["pcap2inventory", "conftest", "make_samples"]
