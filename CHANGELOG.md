@@ -12,7 +12,9 @@
 - Excel sheets print on A4 landscape; the browser page can now download the Excel workbook too.
 - Fixed: device role labels in the HTML report's zones diagram were cut off on the left (the report's
   right-to-left style for Arabic text leaked into the diagram). The "About this analysis" list no longer runs off
-  narrow phone screens. Phone layout: download links wrap, the diagram scrolls sideways, empty cells sort last.
+  narrow phone screens. Printing: the HTML report prints on A4 landscape with the diagram and wide tables fitted to
+  the page (they were cut off at the right edge), and the Excel "Read me" sheet fits the page width. CI prints the
+  demo reports and fails if any text is cut or touches the page edge (`scripts/check_print.py`). Phone layout: download links wrap, the diagram scrolls sideways, empty cells sort last.
 - Fixed: VLANs of routed hosts, trailing commas in vendor names.
 - GitHub Pages workflow for the browser page and sample reports; capture guide; real screenshots in the README.
 

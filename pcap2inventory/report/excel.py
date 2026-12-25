@@ -94,6 +94,12 @@ def write_excel(data: dict, path: Path) -> Path:
         ws.cell(row=r, column=1, value=k).font = Font(bold=True, size=16 if r == 1 else 11)
         if v is not None:
             ws.cell(row=r, column=2, value=v).alignment = Alignment(wrap_text=True, vertical="top")
+    # print-ready: the whole width on one A4 page, so no text is cut at the right edge
+    ws.page_setup.orientation = "landscape"
+    ws.page_setup.paperSize = ws.PAPERSIZE_A4
+    ws.sheet_properties.pageSetUpPr.fitToPage = True
+    ws.page_setup.fitToWidth = 1
+    ws.page_setup.fitToHeight = 0
 
     # Assets
     ws = wb.create_sheet("Assets")
