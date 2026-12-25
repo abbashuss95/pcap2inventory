@@ -323,21 +323,30 @@ Related: [otcc-mapping](https://github.com/abbashuss95/otcc-mapping) (NCA OTCC a
 
 <div dir="rtl">
 
-**pcap2inventory** أداة تقرأ ملف تسجيل ترافيك (PCAP) من شبكة OT وتطلع منه:
+أداة **pcap2inventory** تقرأ ملف تسجيل ترافيك (PCAP) من شبكة OT، وتطلع منه:
 
 - **قائمة بالأجهزة:** الـ PLC والـ HMI ومحطات الهندسة والسيرفرات، مع الشركة المصنعة لكل جهاز، ودوره المقترح، وسبب الاقتراح.
-- **مسودة zones وconduits** حسب IEC 62443 مع رسم واضح.
-- **ملاحظات بلغة بسيطة،** مثل "لابتوب من شبكة الشركة أرسل أمر كتابة مباشرة للـ PLC". كل ملاحظة فيها وش تسوي، ومربوطة بـ IEC 62443-3-3 وضوابط OTCC من الهيئة الوطنية للأمن السيبراني وتقنيات MITRE ATT&CK for ICS.
+- **مسودة zones وconduits** حسب معيار IEC 62443، مع رسم واضح.
+- **ملاحظات بلغة بسيطة،** مثل "لابتوب من شبكة الشركة أرسل أمر كتابة مباشرة للـ PLC". كل ملاحظة فيها وش تسوي، ومربوطة بمتطلبات IEC 62443‑3‑3، وضوابط OTCC من الهيئة الوطنية للأمن السيبراني، وتقنيات MITRE ATT&CK for ICS.
 - **ملف Excel** يصلح بداية لسجل الأصول (asset register) لفريق GRC.
 - **مقارنة بين تسجيلين** تبيّن الأجهزة الجديدة والاتصالات الجديدة.
 
-التحليل passive بالكامل: الأداة تقرأ الملف بس وما ترسل أي شي للشبكة.
+التحليل passive بالكامل: الأداة تقرأ الملف بس، وما ترسل أي شي للشبكة.
 
-**جرّبها بدون تثبيت:** افتح <https://abbashuss95.github.io/pcap2inventory/> واضغط "Analyse the demo capture"، وملفك ما يطلع من جهازك. أو شوف [التقرير الجاهز](examples/demo-water-plant/report.md).
+**جرّبها بدون تثبيت:** افتح [صفحة التجربة](https://abbashuss95.github.io/pcap2inventory/) واضغط زر Analyse the demo capture، وملفك ما يطلع من جهازك. أو شوف [التقرير الجاهز](examples/demo-water-plant/report.md).
 
-**على جهازك:** `pip install git+https://github.com/abbashuss95/pcap2inventory.git` ثم `pcap2inventory demo --open`.
+**على جهازك:** ثبّتها وشغّل التجربة بهذين الأمرين:
 
-قبل ما تسجّل ترافيك من أي موقع، خذ موافقة مكتوبة واقرأ [دليل التسجيل](docs/capture-guide.md).
+</div>
+
+```bash
+pip install git+https://github.com/abbashuss95/pcap2inventory.git
+pcap2inventory demo --open
+```
+
+<div dir="rtl">
+
+قبل ما تسجّل ترافيك من أي موقع، خذ موافقة مكتوبة، واقرأ [دليل التسجيل](docs/capture-guide.md).
 
 </div>
 
