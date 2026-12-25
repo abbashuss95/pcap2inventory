@@ -10,6 +10,9 @@
 - Hobby-board and randomised MAC addresses lower a device's confidence with an explanation.
 - Clearer zone-level Mermaid diagram in `report.md`; reading guide and section links in the HTML report.
 - Excel sheets print on A4 landscape; the browser page can now download the Excel workbook too.
+- Fixed: device role labels in the HTML report's zones diagram were cut off on the left (the report's
+  right-to-left style for Arabic text leaked into the diagram). The "About this analysis" list no longer runs off
+  narrow phone screens. Phone layout: download links wrap, the diagram scrolls sideways, empty cells sort last.
 - Fixed: VLANs of routed hosts, trailing commas in vendor names.
 - GitHub Pages workflow for the browser page and sample reports; capture guide; real screenshots in the README.
 

@@ -73,9 +73,9 @@ def render_svg(data: dict) -> str:
             dash = ' stroke-dasharray="6 4"' if _zone_level(z) == 5 else ""
             parts.append(f'<rect x="{x:.0f}" y="{y:.0f}" width="{zw:.0f}" height="{h:.0f}" rx="10" fill="{fill}" '
                          f'stroke="#90a4ae"{dash}/>')
-            parts.append(f'<text x="{x + 12:.0f}" y="{y + 22:.0f}" class="zt">{escape(title)}</text>')
+            parts.append(f'<text x="{x + 12:.0f}" y="{y + 22:.0f}" class="p2i-zt">{escape(title)}</text>')
             if sub:
-                parts.append(f'<text x="{x + zw - 12:.0f}" y="{y + 22:.0f}" class="zs" text-anchor="end">'
+                parts.append(f'<text x="{x + zw - 12:.0f}" y="{y + 22:.0f}" class="p2i-zs" text-anchor="end">'
                              f'{escape(sub)}</text>')
             for i, a in enumerate(members[z["id"]]):
                 cx = x + PAD + (i % cols) * (CHIP_W + PAD)
@@ -89,9 +89,9 @@ def render_svg(data: dict) -> str:
                              f'<rect x="{cx:.0f}" y="{cy:.0f}" width="{CHIP_W}" height="{CHIP_H}" rx="6" fill="#fff" '
                              f'stroke="{color}" stroke-width="1.5"/>'
                              f'<rect x="{cx:.0f}" y="{cy:.0f}" width="5" height="{CHIP_H}" rx="2" fill="{color}"/>'
-                             f'<text x="{cx + 12:.0f}" y="{cy + 17:.0f}" class="an">{escape(label)}</text>'
-                             f'<text x="{cx + 12:.0f}" y="{cy + 33:.0f}" class="ar" fill="{color}">{escape(short)}</text>'
-                             f'<text x="{cx + 12:.0f}" y="{cy + 49:.0f}" class="ai">'
+                             f'<text x="{cx + 12:.0f}" y="{cy + 17:.0f}" class="p2i-an">{escape(label)}</text>'
+                             f'<text x="{cx + 12:.0f}" y="{cy + 33:.0f}" class="p2i-ar" fill="{color}">{escape(short)}</text>'
+                             f'<text x="{cx + 12:.0f}" y="{cy + 49:.0f}" class="p2i-ai">'
                              f'{escape(a["ip"] if a["ip"] and a["name"] else (a["mac"] if a["name"] else ""))}</text></g>')
             x += zw + gap
         y += h + 70
@@ -154,12 +154,12 @@ def render_svg(data: dict) -> str:
                      f'opacity="0.85"><title>{escape(c["id"] + ": " + c["protocols"])}</title></path>')
         tw = 7 * len(label) + 14
         lines.append(f'<g><rect x="{lx - tw / 2:.0f}" y="{ly - 11:.0f}" width="{tw:.0f}" height="20" rx="10" '
-                     f'fill="#fff" stroke="{color}"/><text x="{lx:.0f}" y="{ly + 4:.0f}" class="cl" text-anchor="middle" '
+                     f'fill="#fff" stroke="{color}"/><text x="{lx:.0f}" y="{ly + 4:.0f}" class="p2i-cl" text-anchor="middle" '
                      f'fill="{color}">{escape(label)}</text></g>')
 
-    style = ("<style>.zt{font:600 14px system-ui,sans-serif;fill:#263238}.zs{font:12px system-ui,sans-serif;"
-             "fill:#546e7a}.an{font:600 12px system-ui,sans-serif;fill:#212121}.ar{font:11px system-ui,sans-serif}"
-             ".cl{font:600 11px system-ui,sans-serif}.ai{font:11px ui-monospace,monospace;fill:#546e7a}</style>")
+    style = ("<style>.p2i-zt{font:600 14px system-ui,sans-serif;fill:#263238}.p2i-zs{font:12px system-ui,sans-serif;"
+             "fill:#546e7a}.p2i-an{font:600 12px system-ui,sans-serif;fill:#212121}.p2i-ar{font:11px system-ui,sans-serif}"
+             ".p2i-cl{font:600 11px system-ui,sans-serif}.p2i-ai{font:11px ui-monospace,monospace;fill:#546e7a}</style>")
     defs = ('<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
             'orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#607d8b"/></marker>'
             '<marker id="arr-r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" '
