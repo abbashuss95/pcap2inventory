@@ -1,0 +1,7 @@
+change,item,before,now,why_it_matters
+New device,192.168.10.77,,"HMI / SCADA server (low), Raspberry Pi Foundation",Check that this device is approved and add it to the asset register.
+New connection,192.168.10.77 -> plc-filter (192.168.10.11),,Modbus/TCP port 502,A new path. Check that it is expected and allowed at the zone boundary.
+Not seen any more,10.0.50.40,IT host,,"Removed, switched off, or just quiet during this capture."
+Not seen any more,203.0.113.10,External / internet host,,"Removed, switched off, or just quiet during this capture."
+Not seen any more,203.0.113.80,External / internet host,,"Removed, switched off, or just quiet during this capture."
+Not seen any more,LAPTOP-OPS07 (10.0.50.23),Unrecognised industrial client,,"Removed, switched off, or just quiet during this capture."

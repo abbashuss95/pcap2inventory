@@ -13,10 +13,16 @@ from .tabular import write_csvs, write_json
 FORMATS = ("html", "xlsx", "csv", "json", "md")
 
 
-def write_all(inv: Inventory, outdir: str | Path, formats: tuple[str, ...] = FORMATS) -> list[Path]:
+def write_all(inv: Inventory, outdir: str | Path, formats: tuple[str, ...] = FORMATS,
+              baseline: dict | None = None) -> list[Path]:
+    """Write the chosen formats. `baseline` is an earlier inventory.json (see compare.load_baseline)."""
     out = Path(outdir)
     out.mkdir(parents=True, exist_ok=True)
     data = inventory_to_dict(inv)
+    if baseline is not None:
+        from ..compare import compare
+
+        data["changes"] = compare(baseline, data)
     written: list[Path] = []
     if "html" in formats:
         written.append(write_html(data, out / "report.html"))

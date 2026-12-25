@@ -26,6 +26,13 @@ def main() -> int:
     written = write_all(inv, out)
     for p in written:
         print(f"wrote {p.relative_to(ROOT)}")
+
+    # the same plant a week later, compared with the first capture
+    from pcap2inventory.compare import load_baseline
+
+    week2 = analyze(ROOT / "samples" / "demo-water-plant-week2.pcap")
+    for p in write_all(week2, ROOT / "examples" / "demo-week2-changes", baseline=load_baseline(out)):
+        print(f"wrote {p.relative_to(ROOT)}")
     svg = render_svg(inventory_to_dict(inv)).replace('width="100%"', 'width="1120"')
     images = ROOT / "docs" / "images"
     images.mkdir(parents=True, exist_ok=True)

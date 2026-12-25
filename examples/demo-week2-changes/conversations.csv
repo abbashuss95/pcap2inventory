@@ -1,0 +1,19 @@
+client,server,client_key,server_key,protocol,category,transport,port,packets,bytes,operations,details,recognised_by,first_seen,last_seen
+A004 plc-filter,A006 rio-filter,192.168.10.11,192.168.10.20,Modbus/TCP,industrial,tcp,502,482,33787,"read 119, write 119","FC2 Read Discrete Inputs x119, FC15 Write Multiple Coils x119",payload,2026-01-22 08:00:02 UTC,2026-01-22 08:09:59 UTC
+A009 hmi-01,A005 plc-pump,192.168.20.11,192.168.10.12,EtherNet/IP,industrial,tcp,44818,254,28052,"read 118, write 5, session 1","Read Tag x118, Write Tag x5, RegisterSession x1",payload,2026-01-22 08:00:04 UTC,2026-01-22 08:09:59 UTC
+A009 hmi-01,A004 plc-filter,192.168.20.11,192.168.10.11,Modbus/TCP,industrial,tcp,502,252,19574,"read 118, write 5","FC3 Read Holding Registers x118, FC6 Write Single Register x5",payload,2026-01-22 08:00:03 UTC,2026-01-22 08:09:59 UTC
+A009 hmi-01,A003 plc-intake,192.168.20.11,192.168.10.10,S7comm,industrial,tcp,102,246,21444,"read 118, session 2","Read variable x118, Setup communication x1, COTP connect x1",payload,2026-01-22 08:00:03 UTC,2026-01-22 08:09:59 UTC
+A002 hist-01,A009 hmi-01,172.16.30.10,192.168.20.11,OPC UA,industrial,tcp,4840,134,11505,"read 60, session 4","Publish x59, Hello x1, OpenSecureChannel (security policy None) x1, CreateSession x1, ActivateSession x1, CreateSubscription x1",payload,2026-01-22 08:00:06 UTC,2026-01-22 08:09:59 UTC
+A010 hmi-02,A007 rtu-reservoir,192.168.20.12,192.168.10.30,DNP3,industrial,tcp,20000,126,10486,"read 59, write 1","Read x59, Direct Operate x1",payload,2026-01-22 08:00:04 UTC,2026-01-22 08:09:59 UTC
+A013 bas-ws-01,A012 bas-ctrl-01,192.168.40.6,192.168.40.5,BACnet/IP,building,udp,47808,82,5405,"read 40, write 1","ReadProperty x40, WriteProperty x1",payload,2026-01-22 08:00:08 UTC,2026-01-22 08:09:53 UTC
+A008 192.168.10.77,A004 plc-filter,192.168.10.77,192.168.10.11,Modbus/TCP,industrial,tcp,502,42,3497,"read 17, write 1","FC3 Read Holding Registers x17, FC6 Write Single Register x1",payload,2026-01-22 08:01:40 UTC,2026-01-22 08:09:58 UTC
+A011 ews-01,A003 plc-intake,192.168.20.50,192.168.10.10,S7comm,industrial,tcp,102,26,2658,"program 5, session 2, control 2, identify 1","Download block x3, Setup communication x1, CPU functions (SZL read) x1, PLC stop x1, Request download x1, Download ended x1, PLC control: start (P_PROGRAM) x1, COTP connect x1",payload,2026-01-22 08:03:20 UTC,2026-01-22 08:03:25 UTC
+A011 ews-01,A001 dc-01,192.168.20.50,172.16.30.5,DNS,infrastructure,udp,53,24,2266,,,port,2026-01-22 08:00:02 UTC,2026-01-22 08:00:02 UTC
+A011 ews-01,A005 plc-pump,192.168.20.50,192.168.10.12,Telnet,remote_access,tcp,23,12,752,,,port,2026-01-22 08:03:40 UTC,2026-01-22 08:03:50 UTC
+A009 hmi-01,A001 dc-01,192.168.20.11,172.16.30.5,NTP,infrastructure,udp,123,10,940,,,port,2026-01-22 08:00:10 UTC,2026-01-22 08:08:10 UTC
+A011 ews-01,A001 dc-01,192.168.20.50,172.16.30.5,NTP,infrastructure,udp,123,10,940,,,port,2026-01-22 08:00:10 UTC,2026-01-22 08:08:10 UTC
+A002 hist-01,A001 dc-01,172.16.30.10,172.16.30.5,NTP,infrastructure,udp,123,10,940,,,port,2026-01-22 08:00:10 UTC,2026-01-22 08:08:10 UTC
+A010 hmi-02,A001 dc-01,192.168.20.12,172.16.30.5,NTP,infrastructure,udp,123,10,940,,,port,2026-01-22 08:00:10 UTC,2026-01-22 08:08:10 UTC
+A011 ews-01,A005 plc-pump,192.168.20.50,192.168.10.12,HTTP,web,tcp,80,8,581,,,port,2026-01-22 08:04:00 UTC,2026-01-22 08:04:01 UTC
+A011 ews-01,A004 plc-filter,192.168.20.50,192.168.10.11,Modbus/TCP,industrial,tcp,502,8,530,identify 1,FC43 Read Device Identification x1,payload,2026-01-22 08:03:30 UTC,2026-01-22 08:03:31 UTC
+A011 ews-01,A005 plc-pump,192.168.20.50,192.168.10.12,EtherNet/IP,industrial,udp,44818,2,202,identify 1,ListIdentity x1,payload,2026-01-22 08:03:32 UTC,2026-01-22 08:03:32 UTC

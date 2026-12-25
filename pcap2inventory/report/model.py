@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 
 from .. import __version__
 from ..analyzer import Asset, Inventory
-from ..findings import SR_TITLES
+from ..findings import ATTACK_TITLES, OTCC_TITLES, SR_TITLES
 from ..protocols.registry import PROTOCOLS
 from ..roles import ROLE_HELP
 
@@ -53,6 +53,7 @@ def identity_text(a: Asset) -> str:
 def asset_row(a: Asset, zone_names: dict[str, str]) -> dict:
     return {
         "id": a.id,
+        "key": a.key,
         "name": a.name,
         "ip": a.ip or "",
         "mac": a.mac or "",
@@ -144,6 +145,8 @@ def inventory_to_dict(inv: Inventory) -> dict:
                 "id": f.id, "severity": f.severity, "title": f.title, "summary": f.summary, "why": f.why,
                 "recommendation": f.recommendation,
                 "iec62443": [f"{sr} {SR_TITLES.get(sr, '')}".strip() for sr in f.sr],
+                "otcc": [f"{c} {OTCC_TITLES.get(c, '')}".strip() for c in f.otcc],
+                "attack_ics": [f"{t} {ATTACK_TITLES.get(t, '')}".strip() for t in f.attack],
                 "evidence": f.evidence,
                 "assets": [ref(k) for k in f.assets if k in by_key],
             }
@@ -151,7 +154,8 @@ def inventory_to_dict(inv: Inventory) -> dict:
         ],
         "conversations": [
             {
-                "client": ref(c.client), "server": ref(c.server), "protocol": c.protocol,
+                "client": ref(c.client), "server": ref(c.server), "client_key": c.client, "server_key": c.server,
+                "protocol": c.protocol,
                 "category": c.category, "transport": c.transport or "", "port": c.port or "",
                 "packets": c.packets, "bytes": c.bytes,
                 "operations": ", ".join(f"{op} {n}" for op, n in c.ops.most_common()),
@@ -162,4 +166,5 @@ def inventory_to_dict(inv: Inventory) -> dict:
             for c in sorted(inv.conversations, key=lambda c: (-c.packets, c.protocol))
         ],
         "protocol_help": {p: PROTOCOLS[p].description for p in s.protocols if p in PROTOCOLS},
+        "changes": None,
     }

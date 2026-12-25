@@ -24,7 +24,10 @@ h2{margin:0 0 12px;font-size:20px}h3{margin:0 0 6px;font-size:16px}
 .card span{color:var(--muted);font-size:13px}
 .f{border-left:5px solid;border-radius:8px;background:#fafbfc;padding:12px 16px;margin:0 0 12px}
 .f .sev{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
-.f p{margin:6px 0}.f .sr{font-size:13px;color:var(--muted)}
+.f p{margin:6px 0}.f .sr{font-size:13px;color:var(--muted);margin:2px 0}
+nav.toc{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin:0 0 16px}nav.toc a{color:var(--accent)}
+ol.read{margin:6px 0 0;padding-left:22px;font-size:14px}ol.read li{margin:3px 0}
+.chg-New{color:#c62828;font-weight:600}
 details summary{cursor:pointer;color:var(--accent);font-size:14px}details ul{margin:6px 0 0;padding-left:20px;font-size:13px}
 table{border-collapse:collapse;width:100%;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
 th{background:#eef2f6;position:sticky;top:0;cursor:pointer;white-space:nowrap}tr:hover td{background:#f9fbfd}
@@ -92,6 +95,9 @@ def render_html(data: dict) -> str:
             f'<p>{escape(f["summary"])}</p><p><b>Why it matters:</b> {escape(f["why"])}</p>'
             f'<p><b>What to do:</b> {escape(f["recommendation"])}</p>'
             f'<p class="sr">IEC 62443-3-3: {escape("; ".join(f["iec62443"]))}</p>'
+            f'<p class="sr">Related NCA OTCC controls: {escape("; ".join(f["otcc"]))}</p>'
+            + (f'<p class="sr">MITRE ATT&amp;CK for ICS: {escape("; ".join(f["attack_ics"]))}</p>'
+               if f["attack_ics"] else "") +
             f"<details><summary>Evidence ({len(f['evidence'])})</summary><ul>{ev}</ul></details></div>")
     findings_html = "".join(findings) or "<p>No findings. That only means nothing in this capture matched the checks.</p>"
 
@@ -113,6 +119,17 @@ def render_html(data: dict) -> str:
                  ("recognised_by", "Recognised by")]
     proto_rows = [{"protocol": p, "packets": n, "meaning": data["protocol_help"].get(p, "")}
                   for p, n in cap["protocols"].items()]
+    changes_html, changes_link = "", ""
+    ch = data.get("changes")
+    if ch:
+        counts = ", ".join(f"{n} {k.lower()}" for k, n in ch["counts"].items()) or "no changes"
+        rows = [dict(r, change=r["change"]) for r in ch["rows"]]
+        changes_html = (f'<section id="changes"><h2>Changes since the baseline</h2><p class="muted">Compared with '
+                        f'{escape(", ".join(ch["baseline_files"]))} ({escape(ch["baseline_period"])}): '
+                        f'{escape(counts)}.</p>'
+                        + _table(rows, [("change", "Change"), ("item", "Device or connection"), ("before", "Before"),
+                                        ("now", "Now"), ("why_it_matters", "Why it matters")]) + "</section>")
+        changes_link = '<a href="#changes">Changes</a>'
     gloss = "".join(f"<tr><td><b>{escape(t)}</b></td><td>{escape(en)}</td><td class='ar'>{escape(ar)}</td></tr>"
                     for t, en, ar in GLOSSARY)
 
@@ -124,20 +141,32 @@ def render_html(data: dict) -> str:
 made with pcap2inventory {escape(data["tool"]["version"])}</p></header><main>
 <div class="note"><b>Read this first.</b> {escape(data["disclaimer"])} The tool only saw devices that sent traffic
 during the capture.</div>
-<section><h2>Summary</h2><div class="cards">{cards_html}</div></section>
-<section><h2>Findings</h2>{findings_html}</section>
-<section><h2>Suggested zones and conduits (IEC 62443-3-2 draft)</h2>
+<nav class="toc"><a href="#summary">Summary</a><a href="#findings">Findings</a>{changes_link}
+<a href="#zones-diagram">Zones diagram</a><a href="#assets-list">Assets</a><a href="#zones">Zones</a>
+<a href="#conduits">Conduits</a><a href="#protocols">Protocols</a><a href="#conversations">Conversations</a>
+<a href="#glossary">Glossary</a></nav>
+<section id="summary"><h2>Summary</h2><div class="cards">{cards_html}</div>
+<h3 style="margin-top:16px">How to read this report</h3><ol class="read">
+<li><b>Findings</b> first: the things worth checking, most serious at the top, each with what to do.</li>
+<li><b>Zones diagram</b>: which devices were grouped together and which paths (conduits) cross between groups.
+Red paths are the ones to look at.</li>
+<li><b>Assets</b>: every device seen, with its suggested role and why. Check the low-confidence ones on site.</li>
+<li><b>Conduits</b>: every path between zones with its protocols. Compare it with your firewall rules.</li>
+<li>Download <b>inventory.xlsx</b> from the same folder to start an asset register and a zones worksheet.</li>
+</ol></section>
+<section id="findings"><h2>Findings</h2>{findings_html}</section>{changes_html}
+<section id="zones-diagram"><h2>Suggested zones and conduits (IEC 62443-3-2 draft)</h2>
 <p class="muted">Zones group devices by function (Purdue level) and subnet. Lines are conduits: the paths seen between
 zones. Red lines skip levels, reach the internet, or carry remote access or clear-text admin. Hover a box for details.</p>
 {render_svg(data)}<div class="legend">{legend}</div></section>
-<section><h2>Assets</h2><input type="search" id="q" placeholder="Filter: type an IP, vendor, role or protocol">
+<section id="assets-list"><h2>Assets</h2><input type="search" id="q" placeholder="Filter: type an IP, vendor, role or protocol">
 {_table(data["assets"], asset_cols, "assets")}</section>
-<section><h2>Zones</h2>{_table(data["zones"], zone_cols)}</section>
-<section><h2>Conduits</h2>{_table(data["conduits"], conduit_cols)}</section>
-<section><h2>Protocols seen</h2>{_table(proto_rows, [("protocol", "Protocol"), ("packets", "Packets"),
+<section id="zones"><h2>Zones</h2>{_table(data["zones"], zone_cols)}</section>
+<section id="conduits"><h2>Conduits</h2>{_table(data["conduits"], conduit_cols)}</section>
+<section id="protocols"><h2>Protocols seen</h2>{_table(proto_rows, [("protocol", "Protocol"), ("packets", "Packets"),
                                                       ("meaning", "What it is")])}</section>
-<section><h2>All conversations</h2>{_table(data["conversations"], conv_cols)}</section>
-<section><h2>Words used in this report</h2><div class="tw"><table><thead><tr><th>Term</th><th>Meaning</th>
+<section id="conversations"><h2>All conversations</h2>{_table(data["conversations"], conv_cols)}</section>
+<section id="glossary"><h2>Words used in this report</h2><div class="tw"><table><thead><tr><th>Term</th><th>Meaning</th>
 <th class="ar">المعنى</th></tr></thead><tbody>{gloss}</tbody></table></div></section>
 <section><h2>About this analysis</h2><dl>
 <dt>Method</dt><dd>Passive: the capture file was read; nothing was sent to any network.</dd>

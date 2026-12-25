@@ -12,7 +12,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from . import oui
-from .decode import Packet, decode
+from .decode import TCP_RST, TCP_SYN, Packet, decode
 from .pcapread import read_frames
 from .protocols import classify
 from .protocols.registry import PROTOCOLS
@@ -51,6 +51,7 @@ class Asset:
     mac_note: str | None = None
     is_router: bool = False
     router_ips: set[str] = field(default_factory=set)
+    unanswered: set[str] = field(default_factory=set)  # "ip tcp/23" attempts that got no answer
     # filled in by roles / zones
     role: str = "Unknown"
     level: int | None = None
@@ -112,6 +113,7 @@ class Conversation:
     ops: Counter = field(default_factory=Counter)
     details: Counter = field(default_factory=Counter)
     method: str = "port"
+    answered: bool = False  # the server side replied (SYN-ACK, data or a UDP reply), so the service is real
 
     @property
     def category(self) -> str:
@@ -192,6 +194,8 @@ class Analyzer:
         self.convs: dict[tuple, Conversation] = {}
         self.syn_clients: set[tuple] = set()
         self.first_speaker: dict[tuple, tuple] = {}
+        self.announced: set[tuple] = set()  # (asset, protocol, "udp/47808") learnt from broadcasts
+        self.broadcast_used: set[tuple] = set()  # (asset, protocol) used only towards broadcast addresses
         self.mac_ip_pairs: Counter = Counter()
         self.arp: dict[str, str] = {}  # ip -> mac (authoritative)
         self.mac_l2: dict[str, dict] = defaultdict(lambda: {"protocols": set(), "names": {}, "ops": Counter(),
@@ -203,10 +207,13 @@ class Analyzer:
 
     # ------------------------------------------------------------------ input
 
-    def add_file(self, path: str | Path) -> None:
+    def add_file(self, path: str | Path, progress=None, every: int = 250_000) -> None:
+        """Read one capture. `progress(frames)` is called every `every` packets for long files."""
         self.stats.files.append(Path(path).name)
         for frame in read_frames(path):
             self.stats.frames += 1
+            if progress and self.stats.frames % every == 0:
+                progress(self.stats.frames)
             self.stats.linktypes[frame.linktype] += 1
             pkt = decode(frame)
             if pkt is None:
@@ -246,8 +253,6 @@ class Analyzer:
         self._touch(src, pkt.ts)
         src.packets_sent += 1
         src.bytes_sent += pkt.length
-        if pkt.vlan is not None:
-            src.vlans.add(pkt.vlan)
         dst_bcast = _is_broadcast(pkt.dst_ip, pkt.dst_mac)
         dst = None
         if not dst_bcast:
@@ -280,10 +285,12 @@ class Analyzer:
         if dst is None:  # broadcast / multicast: only learn what the sender is
             if src_is_client:
                 src.client_peers[hit.protocol]  # noqa: B018 - touch to register usage
+                self.broadcast_used.add((src.key, hit.protocol))
                 if hit.op:
                     src.ops_out[(hit.protocol, hit.op)] += 1
             else:
                 src.served[hit.protocol].add(f"{hit.transport}/{hit.server_port}")
+                self.announced.add((src.key, hit.protocol, f"{hit.transport}/{hit.server_port}"))
             return
 
         client, server = (src, dst) if src_is_client else (dst, src)
@@ -308,6 +315,11 @@ class Analyzer:
             server.ops_in[(hit.protocol, hit.op)] += 1
         if hit.detail and src_is_client:
             conv.details[(hit.op, hit.detail)] += 1
+
+        # a reply from the server proves the service exists; a TCP reset or silence does not
+        if not src_is_client and not (pkt.transport == "tcp" and pkt.tcp_flags & TCP_RST
+                                      and not pkt.tcp_flags & TCP_SYN):
+            conv.answered = True
 
         server.served[hit.protocol].add(f"{hit.transport}/{port}")
         server.served_peers[hit.protocol].add(client.key)
@@ -375,6 +387,7 @@ class Analyzer:
     # ------------------------------------------------------------------ output
 
     def finish(self) -> Inventory:
+        self._drop_unanswered()
         self._resolve_macs()
         for ip, name in self.dns_names.items():
             if ip in self.assets:
@@ -391,6 +404,48 @@ class Analyzer:
         self._merge_l2()
         self._merge_iso_tsap()
         return Inventory(self.assets, list(self.convs.values()), self.stats)
+
+    def _drop_unanswered(self) -> None:
+        """Forget services that never answered: a SYN met by a reset, or a request with no reply.
+
+        Otherwise a port scan, or an HMI retrying a switched-off device, would show up as running Telnet, FTP...
+        One-way protocols (syslog, SNMP traps) never answer and are kept.
+        """
+        one_way = {"Syslog", "SNMP"}
+        dead = [k for k, c in self.convs.items() if not c.answered and c.protocol not in one_way]
+        for k in dead:
+            c = self.convs.pop(k)
+            client, server = self.assets[c.client], self.assets[c.server]
+            client.unanswered.add(f"{server.key} {c.transport}/{c.port}")
+            for op, n in c.ops.items():
+                for counter in (client.ops_out, server.ops_in):
+                    counter[(c.protocol, op)] -= n
+                    if counter[(c.protocol, op)] <= 0:
+                        del counter[(c.protocol, op)]
+        live = list(self.convs.values())
+        for a in self.assets.values():
+            for proto in list(a.served):
+                ports = {f"{c.transport}/{c.port}" for c in live if c.server == a.key and c.protocol == proto}
+                ports |= {pt for (k, p, pt) in self.announced if k == a.key and p == proto}
+                if ports:
+                    a.served[proto] = ports
+                    a.served_peers[proto] = {c.client for c in live if c.server == a.key and c.protocol == proto}
+                else:
+                    a.served.pop(proto)
+                    a.served_peers.pop(proto, None)
+            for proto in list(a.client_peers):
+                peers = {c.server for c in live if c.client == a.key and c.protocol == proto}
+                if peers:
+                    a.client_peers[proto] = peers
+                elif (a.key, proto) in self.broadcast_used:
+                    a.client_peers[proto] = set()  # broadcast-only usage such as BACnet Who-Is
+                else:
+                    a.client_peers.pop(proto)
+        # addresses that never sent a packet and only appeared as targets of unanswered attempts are not devices
+        targets = {c.server for c in live} | {c.client for c in live}
+        for key in [k for k, a in self.assets.items()
+                    if a.packets_sent == 0 and k not in targets and k not in self.arp]:
+            del self.assets[key]
 
     def _merge_iso_tsap(self) -> None:
         """COTP connection setup on port 102 belongs to the S7 session that follows it."""
@@ -475,7 +530,7 @@ class Analyzer:
             a.ops_out.update(info["ops"])
 
 
-def analyze(paths: list[str | Path] | str | Path) -> Inventory:
+def analyze(paths: list[str | Path] | str | Path, progress=None) -> Inventory:
     """Analyse one or more capture files and return a full inventory (roles, zones, findings)."""
     from .findings import find_issues
     from .roles import assign_roles
@@ -485,7 +540,7 @@ def analyze(paths: list[str | Path] | str | Path) -> Inventory:
         paths = [paths]
     an = Analyzer()
     for p in paths:
-        an.add_file(p)
+        an.add_file(p, progress)
     inv = an.finish()
     for i, a in enumerate(inv.asset_list(), 1):
         a.id = f"A{i:03d}"

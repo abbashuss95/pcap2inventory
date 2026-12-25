@@ -1,7 +1,7 @@
 {
   "tool": {
     "name": "pcap2inventory",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "disclaimer": "Roles, zones and conduits are suggestions from passive traffic analysis. Confirm them with people who know the site before using them in a design or an assessment.",
   "capture": {
@@ -66,12 +66,13 @@
   "assets": [
     {
       "id": "A001",
+      "key": "10.0.50.23",
       "name": "LAPTOP-OPS07",
       "ip": "10.0.50.23",
       "mac": "3c:52:82:50:00:23",
       "mac_vendor": "Hewlett Packard",
       "device_identity": "",
-      "vlans": "10, 20, 30, 50",
+      "vlans": "50",
       "suggested_role": "Unrecognised industrial client",
       "role_meaning": "Sends industrial-protocol commands but does not poll like an HMI. Find out who uses it.",
       "confidence": "medium",
@@ -89,6 +90,7 @@
     },
     {
       "id": "A002",
+      "key": "10.0.50.40",
       "name": "",
       "ip": "10.0.50.40",
       "mac": "00:0c:29:50:00:40",
@@ -112,12 +114,13 @@
     },
     {
       "id": "A003",
+      "key": "172.16.30.5",
       "name": "dc-01",
       "ip": "172.16.30.5",
       "mac": "00:0c:29:30:00:05",
       "mac_vendor": "VMware, Inc.",
       "device_identity": "DNS name dc-01.plant.example",
-      "vlans": "20, 30",
+      "vlans": "30",
       "suggested_role": "Infrastructure server (DNS / NTP / directory)",
       "role_meaning": "Provides names, time or logins to other machines.",
       "confidence": "medium",
@@ -135,12 +138,13 @@
     },
     {
       "id": "A004",
+      "key": "172.16.30.10",
       "name": "hist-01",
       "ip": "172.16.30.10",
       "mac": "00:0c:29:30:00:10",
       "mac_vendor": "VMware, Inc.",
       "device_identity": "DNS name hist-01.plant.example",
-      "vlans": "20, 30, 50",
+      "vlans": "30",
       "suggested_role": "Historian / database server",
       "role_meaning": "Collects and stores process data, often shared with business systems.",
       "confidence": "medium",
@@ -158,12 +162,13 @@
     },
     {
       "id": "A005",
+      "key": "192.168.10.10",
       "name": "plc-intake",
       "ip": "192.168.10.10",
       "mac": "00:1b:1b:4a:10:10",
-      "mac_vendor": "Siemens AG,",
+      "mac_vendor": "Siemens AG",
       "device_identity": "DNS name plc-intake.plant.example",
-      "vlans": "10, 20",
+      "vlans": "10",
       "suggested_role": "Controller (PLC / RTU / IED)",
       "role_meaning": "Runs the physical process: answers industrial-protocol requests from HMIs and engineering stations.",
       "confidence": "high",
@@ -181,12 +186,13 @@
     },
     {
       "id": "A006",
+      "key": "192.168.10.11",
       "name": "plc-filter",
       "ip": "192.168.10.11",
       "mac": "00:80:f4:0b:10:11",
       "mac_vendor": "TELEMECANIQUE ELECTRIQUE",
       "device_identity": "BMX P34 2020; vendor: Schneider Electric; firmware v3.20; Modbus unit 1; DNS name plc-filter.plant.example",
-      "vlans": "10, 20, 50",
+      "vlans": "10",
       "suggested_role": "Controller (PLC / RTU / IED)",
       "role_meaning": "Runs the physical process: answers industrial-protocol requests from HMIs and engineering stations.",
       "confidence": "high",
@@ -204,12 +210,13 @@
     },
     {
       "id": "A007",
+      "key": "192.168.10.12",
       "name": "plc-pump",
       "ip": "192.168.10.12",
       "mac": "00:00:bc:3e:10:12",
       "mac_vendor": "Rockwell Automation",
       "device_identity": "1756-L83E/B LOGIX5583E; vendor: Rockwell Automation/Allen-Bradley; firmware 33.011; serial 0x60c1a2b3; Programmable logic controller; DNS name plc-pump.plant.example",
-      "vlans": "10, 20",
+      "vlans": "10",
       "suggested_role": "Controller (PLC / RTU / IED)",
       "role_meaning": "Runs the physical process: answers industrial-protocol requests from HMIs and engineering stations.",
       "confidence": "high",
@@ -227,6 +234,7 @@
     },
     {
       "id": "A008",
+      "key": "192.168.10.20",
       "name": "rio-filter",
       "ip": "192.168.10.20",
       "mac": "00:30:de:0a:10:20",
@@ -250,12 +258,13 @@
     },
     {
       "id": "A009",
+      "key": "192.168.10.30",
       "name": "rtu-reservoir",
       "ip": "192.168.10.30",
       "mac": "00:a0:45:1e:10:30",
       "mac_vendor": "PHOENIX CONTACT Electronics GmbH",
       "device_identity": "DNP3 address 10; DNS name rtu-reservoir.plant.example",
-      "vlans": "10, 20",
+      "vlans": "10",
       "suggested_role": "Controller (PLC / RTU / IED)",
       "role_meaning": "Runs the physical process: answers industrial-protocol requests from HMIs and engineering stations.",
       "confidence": "high",
@@ -273,12 +282,13 @@
     },
     {
       "id": "A010",
+      "key": "192.168.20.11",
       "name": "hmi-01",
       "ip": "192.168.20.11",
       "mac": "d4:be:d9:20:00:11",
       "mac_vendor": "Dell Inc.",
       "device_identity": "opc.tcp://hmi-01.plant.example:4840; DNS name hmi-01.plant.example",
-      "vlans": "10, 20, 30",
+      "vlans": "20",
       "suggested_role": "HMI / SCADA server",
       "role_meaning": "Operator screens or SCADA servers: poll controllers for values and send setpoints.",
       "confidence": "high",
@@ -296,12 +306,13 @@
     },
     {
       "id": "A011",
+      "key": "192.168.20.12",
       "name": "hmi-02",
       "ip": "192.168.20.12",
       "mac": "f8:b1:56:20:00:12",
       "mac_vendor": "Dell Inc.",
       "device_identity": "DNS name hmi-02.plant.example",
-      "vlans": "10, 20, 30",
+      "vlans": "20",
       "suggested_role": "HMI / SCADA server",
       "role_meaning": "Operator screens or SCADA servers: poll controllers for values and send setpoints.",
       "confidence": "high",
@@ -319,12 +330,13 @@
     },
     {
       "id": "A012",
+      "key": "192.168.20.50",
       "name": "ews-01",
       "ip": "192.168.20.50",
       "mac": "00:1e:67:20:00:50",
       "mac_vendor": "Intel Corporate",
       "device_identity": "DNS name ews-01.plant.example",
-      "vlans": "10, 20, 30, 50",
+      "vlans": "20",
       "suggested_role": "Engineering workstation",
       "role_meaning": "Computer used to program controllers: downloads logic, changes modes.",
       "confidence": "high",
@@ -342,6 +354,7 @@
     },
     {
       "id": "A013",
+      "key": "192.168.40.5",
       "name": "bas-ctrl-01",
       "ip": "192.168.40.5",
       "mac": "00:40:ae:40:00:05",
@@ -365,6 +378,7 @@
     },
     {
       "id": "A014",
+      "key": "192.168.40.6",
       "name": "bas-ws-01",
       "ip": "192.168.40.6",
       "mac": "00:01:e6:40:00:06",
@@ -388,12 +402,13 @@
     },
     {
       "id": "A015",
+      "key": "203.0.113.10",
       "name": "",
       "ip": "203.0.113.10",
       "mac": "",
       "mac_vendor": "",
       "device_identity": "",
-      "vlans": "50",
+      "vlans": "",
       "suggested_role": "External / internet host",
       "role_meaning": "Public internet address: not part of the site.",
       "confidence": "high",
@@ -411,12 +426,13 @@
     },
     {
       "id": "A016",
+      "key": "203.0.113.80",
       "name": "",
       "ip": "203.0.113.80",
       "mac": "",
       "mac_vendor": "",
       "device_identity": "",
-      "vlans": "20",
+      "vlans": "",
       "suggested_role": "External / internet host",
       "role_meaning": "Public internet address: not part of the site.",
       "confidence": "high",
@@ -434,6 +450,7 @@
     },
     {
       "id": "A017",
+      "key": "mac:00:00:0c:12:34:56",
       "name": "",
       "ip": "",
       "mac": "00:00:0c:12:34:56",
@@ -457,10 +474,11 @@
     },
     {
       "id": "A018",
+      "key": "mac:00:1b:1b:4a:10:40",
       "name": "et200sp-intake",
       "ip": "",
       "mac": "00:1b:1b:4a:10:40",
-      "mac_vendor": "Siemens AG,",
+      "mac_vendor": "Siemens AG",
       "device_identity": "",
       "vlans": "10",
       "suggested_role": "Field device / remote I/O",
@@ -480,6 +498,7 @@
     },
     {
       "id": "A019",
+      "key": "mac:00:80:63:00:00:01",
       "name": "sw-core-01",
       "ip": "",
       "mac": "00:80:63:00:00:01",
@@ -675,6 +694,15 @@
         "SR 2.1 Authorization enforcement",
         "SR 5.2 Zone boundary protection"
       ],
+      "otcc": [
+        "2-4-1-6 Minimize communications, services and connections between zones",
+        "2-4-1-14 Restrict industrial protocols and ports to the minimum needed",
+        "2-3-1-12 Detect and analyze new sessions and command execution"
+      ],
+      "attack_ics": [
+        "T0855 Unauthorized Command Message",
+        "T0836 Modify Parameter"
+      ],
       "evidence": [
         "LAPTOP-OPS07 (10.0.50.23) [Unrecognised industrial client] -> plc-filter (192.168.10.11): Modbus/TCP 1 write"
       ],
@@ -693,6 +721,15 @@
       "iec62443": [
         "SR 5.1 Network segmentation",
         "SR 5.2 Zone boundary protection"
+      ],
+      "otcc": [
+        "2-4-1-2 Segment zones by level and route traffic through choke points",
+        "2-4-1-9 Route corporate-to-OT access through a hardened jump host in a DMZ",
+        "2-4-1-11 Use proxies for machine-to-machine traffic between corporate and OT"
+      ],
+      "attack_ics": [
+        "T0886 Remote Services",
+        "T0855 Unauthorized Command Message"
       ],
       "evidence": [
         "LAPTOP-OPS07 (10.0.50.23) -> plc-filter (192.168.10.11)",
@@ -713,6 +750,15 @@
       "iec62443": [
         "SR 5.1 Network segmentation",
         "SR 5.2 Zone boundary protection"
+      ],
+      "otcc": [
+        "2-4-1-2 Segment zones by level and route traffic through choke points",
+        "2-4-1-9 Route corporate-to-OT access through a hardened jump host in a DMZ",
+        "2-4-1-11 Use proxies for machine-to-machine traffic between corporate and OT"
+      ],
+      "attack_ics": [
+        "T0886 Remote Services",
+        "T0855 Unauthorized Command Message"
       ],
       "evidence": [
         "LAPTOP-OPS07 (10.0.50.23) -> ews-01 (192.168.20.50)",
@@ -735,6 +781,16 @@
         "SR 5.2 Zone boundary protection",
         "SR 1.13 Access via untrusted networks"
       ],
+      "otcc": [
+        "2-4-1-1 Segment the OT environment from other networks",
+        "2-3-1-13 Detect and analyze direct communication with external hosts",
+        "2-4-1-11 Use proxies for machine-to-machine traffic between corporate and OT",
+        "2-11-1-10 Monitor boundary access points and external connections"
+      ],
+      "attack_ics": [
+        "T0883 Internet Accessible Device",
+        "T0869 Standard Application Layer Protocol"
+      ],
       "evidence": [
         "ews-01 (192.168.20.50) <-> 203.0.113.80",
         "Protocols: HTTPS tcp/443"
@@ -756,6 +812,16 @@
         "SR 5.2 Zone boundary protection",
         "SR 1.1 Human user identification and authentication"
       ],
+      "otcc": [
+        "2-2-1-7 Restrict, risk-assess, protect with MFA and monitor remote access",
+        "2-4-1-9 Route corporate-to-OT access through a hardened jump host in a DMZ",
+        "2-4-1-10 Connect DMZ remote access only when needed, with MFA and session recording",
+        "2-11-1-6 Monitor all remote access sessions"
+      ],
+      "attack_ics": [
+        "T0822 External Remote Services",
+        "T0886 Remote Services"
+      ],
       "evidence": [
         "LAPTOP-OPS07 (10.0.50.23) [Unrecognised industrial client] -> ews-01 (192.168.20.50) [Engineering workstation]: RDP"
       ],
@@ -775,6 +841,16 @@
         "SR 4.1 Information confidentiality",
         "SR 1.1 Human user identification and authentication",
         "SR 7.7 Least functionality"
+      ],
+      "otcc": [
+        "2-6-1-1 Protect data at rest and in transit according to classification",
+        "2-7-1 Use cryptography in line with the National Cryptographic Standard",
+        "2-3-1-4 Apply least privilege and least functionality",
+        "2-4-1-8 Expose only authorized business-critical services; limit vulnerable services"
+      ],
+      "attack_ics": [
+        "T0842 Network Sniffing",
+        "T0859 Valid Accounts"
       ],
       "evidence": [
         "plc-pump (192.168.10.12) [Controller (PLC / RTU / IED)] serves Telnet (tcp/23), used by ews-01 (192.168.20.50)",
@@ -796,6 +872,14 @@
         "SR 3.1 Communication integrity",
         "SR 4.1 Information confidentiality"
       ],
+      "otcc": [
+        "2-6-1-1 Protect data at rest and in transit according to classification",
+        "2-7-1 Use cryptography in line with the National Cryptographic Standard"
+      ],
+      "attack_ics": [
+        "T0842 Network Sniffing",
+        "T0830 Adversary-in-the-Middle"
+      ],
       "evidence": [
         "hmi-01 (192.168.20.11): secure channel opened with security policy None"
       ],
@@ -814,6 +898,16 @@
         "SR 3.4 Software and information integrity",
         "SR 2.8 Auditable events"
       ],
+      "otcc": [
+        "2-11-1-5 Detect program uploads and downloads on OT assets",
+        "2-3-1-11 Detect and analyze unauthorized software, scripts and changes"
+      ],
+      "attack_ics": [
+        "T0843 Program Download",
+        "T0845 Program Upload",
+        "T0858 Change Operating Mode",
+        "T0816 Device Restart/Shutdown"
+      ],
       "evidence": [
         "ews-01 (192.168.20.50) -> plc-intake (192.168.10.10): S7comm 2 control, 5 program (Download block; PLC stop; Request download; Download ended)"
       ],
@@ -827,6 +921,8 @@
     {
       "client": "A006 plc-filter",
       "server": "A008 rio-filter",
+      "client_key": "192.168.10.11",
+      "server_key": "192.168.10.20",
       "protocol": "Modbus/TCP",
       "category": "industrial",
       "transport": "tcp",
@@ -842,6 +938,8 @@
     {
       "client": "A010 hmi-01",
       "server": "A007 plc-pump",
+      "client_key": "192.168.20.11",
+      "server_key": "192.168.10.12",
       "protocol": "EtherNet/IP",
       "category": "industrial",
       "transport": "tcp",
@@ -857,6 +955,8 @@
     {
       "client": "A010 hmi-01",
       "server": "A006 plc-filter",
+      "client_key": "192.168.20.11",
+      "server_key": "192.168.10.11",
       "protocol": "Modbus/TCP",
       "category": "industrial",
       "transport": "tcp",
@@ -872,6 +972,8 @@
     {
       "client": "A010 hmi-01",
       "server": "A005 plc-intake",
+      "client_key": "192.168.20.11",
+      "server_key": "192.168.10.10",
       "protocol": "S7comm",
       "category": "industrial",
       "transport": "tcp",
@@ -887,6 +989,8 @@
     {
       "client": "A004 hist-01",
       "server": "A010 hmi-01",
+      "client_key": "172.16.30.10",
+      "server_key": "192.168.20.11",
       "protocol": "OPC UA",
       "category": "industrial",
       "transport": "tcp",
@@ -902,6 +1006,8 @@
     {
       "client": "A011 hmi-02",
       "server": "A009 rtu-reservoir",
+      "client_key": "192.168.20.12",
+      "server_key": "192.168.10.30",
       "protocol": "DNP3",
       "category": "industrial",
       "transport": "tcp",
@@ -917,6 +1023,8 @@
     {
       "client": "A014 bas-ws-01",
       "server": "A013 bas-ctrl-01",
+      "client_key": "192.168.40.6",
+      "server_key": "192.168.40.5",
       "protocol": "BACnet/IP",
       "category": "building",
       "transport": "udp",
@@ -932,6 +1040,8 @@
     {
       "client": "A001 LAPTOP-OPS07",
       "server": "A012 ews-01",
+      "client_key": "10.0.50.23",
+      "server_key": "192.168.20.50",
       "protocol": "RDP",
       "category": "remote_access",
       "transport": "tcp",
@@ -947,6 +1057,8 @@
     {
       "client": "A012 ews-01",
       "server": "A005 plc-intake",
+      "client_key": "192.168.20.50",
+      "server_key": "192.168.10.10",
       "protocol": "S7comm",
       "category": "industrial",
       "transport": "tcp",
@@ -962,6 +1074,8 @@
     {
       "client": "A012 ews-01",
       "server": "A003 dc-01",
+      "client_key": "192.168.20.50",
+      "server_key": "172.16.30.5",
       "protocol": "DNS",
       "category": "infrastructure",
       "transport": "udp",
@@ -977,6 +1091,8 @@
     {
       "client": "A012 ews-01",
       "server": "A007 plc-pump",
+      "client_key": "192.168.20.50",
+      "server_key": "192.168.10.12",
       "protocol": "Telnet",
       "category": "remote_access",
       "transport": "tcp",
@@ -992,6 +1108,8 @@
     {
       "client": "A010 hmi-01",
       "server": "A003 dc-01",
+      "client_key": "192.168.20.11",
+      "server_key": "172.16.30.5",
       "protocol": "NTP",
       "category": "infrastructure",
       "transport": "udp",
@@ -1007,6 +1125,8 @@
     {
       "client": "A012 ews-01",
       "server": "A003 dc-01",
+      "client_key": "192.168.20.50",
+      "server_key": "172.16.30.5",
       "protocol": "NTP",
       "category": "infrastructure",
       "transport": "udp",
@@ -1022,6 +1142,8 @@
     {
       "client": "A004 hist-01",
       "server": "A003 dc-01",
+      "client_key": "172.16.30.10",
+      "server_key": "172.16.30.5",
       "protocol": "NTP",
       "category": "infrastructure",
       "transport": "udp",
@@ -1037,6 +1159,8 @@
     {
       "client": "A011 hmi-02",
       "server": "A003 dc-01",
+      "client_key": "192.168.20.12",
+      "server_key": "172.16.30.5",
       "protocol": "NTP",
       "category": "infrastructure",
       "transport": "udp",
@@ -1052,6 +1176,8 @@
     {
       "client": "A012 ews-01",
       "server": "A007 plc-pump",
+      "client_key": "192.168.20.50",
+      "server_key": "192.168.10.12",
       "protocol": "HTTP",
       "category": "web",
       "transport": "tcp",
@@ -1067,6 +1193,8 @@
     {
       "client": "A001 LAPTOP-OPS07",
       "server": "A015 203.0.113.10",
+      "client_key": "10.0.50.23",
+      "server_key": "203.0.113.10",
       "protocol": "HTTPS",
       "category": "web",
       "transport": "tcp",
@@ -1082,6 +1210,8 @@
     {
       "client": "A012 ews-01",
       "server": "A016 203.0.113.80",
+      "client_key": "192.168.20.50",
+      "server_key": "203.0.113.80",
       "protocol": "HTTPS",
       "category": "web",
       "transport": "tcp",
@@ -1097,6 +1227,8 @@
     {
       "client": "A001 LAPTOP-OPS07",
       "server": "A004 hist-01",
+      "client_key": "10.0.50.23",
+      "server_key": "172.16.30.10",
       "protocol": "MS-SQL",
       "category": "database",
       "transport": "tcp",
@@ -1112,6 +1244,8 @@
     {
       "client": "A012 ews-01",
       "server": "A006 plc-filter",
+      "client_key": "192.168.20.50",
+      "server_key": "192.168.10.11",
       "protocol": "Modbus/TCP",
       "category": "industrial",
       "transport": "tcp",
@@ -1127,6 +1261,8 @@
     {
       "client": "A001 LAPTOP-OPS07",
       "server": "A006 plc-filter",
+      "client_key": "10.0.50.23",
+      "server_key": "192.168.10.11",
       "protocol": "Modbus/TCP",
       "category": "industrial",
       "transport": "tcp",
@@ -1142,6 +1278,8 @@
     {
       "client": "A001 LAPTOP-OPS07",
       "server": "A002 10.0.50.40",
+      "client_key": "10.0.50.23",
+      "server_key": "10.0.50.40",
       "protocol": "SMB",
       "category": "windows",
       "transport": "tcp",
@@ -1157,6 +1295,8 @@
     {
       "client": "A012 ews-01",
       "server": "A007 plc-pump",
+      "client_key": "192.168.20.50",
+      "server_key": "192.168.10.12",
       "protocol": "EtherNet/IP",
       "category": "industrial",
       "transport": "udp",
@@ -1190,5 +1330,6 @@
     "Telnet": "Unencrypted remote command line. Passwords travel in clear text.",
     "HTTP": "Unencrypted web, for example a PLC or switch admin page.",
     "RDP": "Windows Remote Desktop."
-  }
+  },
+  "changes": null
 }

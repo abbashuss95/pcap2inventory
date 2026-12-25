@@ -24,5 +24,8 @@ def _write_csv(rows: list[dict], path: Path) -> Path:
 
 
 def write_csvs(data: dict, outdir: Path) -> list[Path]:
-    return [_write_csv(data[name], outdir / f"{name}.csv") for name in ("assets", "zones", "conduits", "findings",
-                                                                         "conversations")]
+    written = [_write_csv(data[name], outdir / f"{name}.csv") for name in ("assets", "zones", "conduits", "findings",
+                                                                            "conversations")]
+    if data.get("changes"):
+        written.append(_write_csv(data["changes"]["rows"], outdir / "changes.csv"))
+    return written
