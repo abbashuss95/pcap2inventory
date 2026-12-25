@@ -44,6 +44,10 @@ Everything else is recognised by port only, and the report says so.
 - An **asset** is an IP address, or a MAC address for devices that only speak Layer 2 (PROFINET I/O, GOOSE, LLDP).
 - A **conversation** is client, server, protocol and server port. The client is whoever sent the TCP SYN; without a
   SYN, the side on the well-known port is the server; for symmetric ports (NTP, BACnet) it is the first speaker.
+- **Only real services count.** A server is only credited with a service when it answered: a TCP SYN-ACK, data,
+  or a UDP reply. A SYN met by a reset, or a request nobody answered, is recorded as an *unanswered attempt*
+  instead. Otherwise port scans and retries to switched-off devices would invent Telnet or FTP services.
+  Addresses that never sent a packet and only received unanswered attempts are not listed as devices.
 - **MAC addresses and routers.** When traffic crosses a router, the capture shows the router's MAC, not the host's.
   A MAC address that carries several IP addresses in different subnets is treated as a router, and is not given to
   those hosts. ARP is trusted first. Hosts only ever seen through a router are listed with a note.
@@ -98,7 +102,27 @@ level (SL-T) for each. The Excel workbook leaves a column for that.
 | OPC UA used without security | medium | SR 3.1, SR 4.1 |
 | Different zones share one subnet | high / medium | SR 5.1 |
 | Logic changes, stops or restarts were seen | info | SR 3.4, SR 2.8 |
+| Possible network scanning (10+ unanswered attempts from one device) | medium | SR 6.2, SR 5.1 |
 | Devices to verify on site | info | SR 7.8 |
+
+Every finding also lists **related NCA OTCC-1:2022 controls** (chosen by this project from the control topics; the
+NCA does not publish this mapping, and the Arabic OTCC text is binding) and the **MITRE ATT&CK for ICS** techniques
+that the weakness allows or that the traffic shows. Control titles come from the sibling project
+[otcc-mapping](https://github.com/abbashuss95/otcc-mapping).
+
+A device whose MAC belongs to a hobby-board maker (Raspberry Pi, Espressif, Arduino) or is randomised gets *low*
+confidence and a note, because such hardware is unusual in a plant.
+
+## 7. Comparing two captures
+
+`--baseline earlier-report/` compares the new analysis with an earlier `inventory.json` and lists:
+
+- **New devices** (by IP address, or MAC for Layer-2 devices)
+- **Role changed** and **MAC address changed** (a replaced device, or another device on the same IP)
+- **New connections** (client, server, protocol, port)
+- **Not seen any more** (removed, switched off, or just quiet)
+
+The list appears in the HTML report, `report.md`, a *Changes* sheet in Excel and `changes.csv`.
 
 ## Limits
 

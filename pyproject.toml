@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pcap2inventory"
-version = "0.1.0"
+version = "0.2.0"
 description = "Turn a capture from an OT network into an asset inventory and a draft IEC 62443 zones-and-conduits model"
 readme = "README.md"
 requires-python = ">=3.10"

@@ -91,6 +91,7 @@ const PKG_B64 = "PKG_B64_VALUE";
 const DEMO_B64 = "DEMO_B64_VALUE";
 const BOOTSTRAP = BOOTSTRAP_JSON;
 const RUN = RUN_JSON;
+const EXCEL_PKGS = ["openpyxl"];
 const status = (t) => document.getElementById("status").textContent = t;
 let py = null;
 function b64ToBytes(b64) { const s = atob(b64); const a = new Uint8Array(s.length);
@@ -103,7 +104,12 @@ async function boot() {
     py.runPython(RUN);
     status("Ready. Analyse the demo or choose your own capture.");
     document.getElementById("demo").disabled = false;
-    try { await py.loadPackage("openpyxl", {messageCallback: () => {}}); } catch (e) { /* Excel stays optional */ }
+    // Excel output needs openpyxl, a pure-Python package fetched from PyPI. If that fails, CSV still works.
+    try {
+      await py.loadPackage("micropip", {messageCallback: () => {}});
+      py.globals.set("EXCEL_PKGS", py.toPy(EXCEL_PKGS));
+      await py.runPythonAsync("import micropip; await micropip.install(EXCEL_PKGS)");
+    } catch (e) { console.log("Excel output unavailable: " + e); }
   } catch (e) { status("Could not load Python in this browser: " + e); }
 }
 async function analyse(name, bytes) {

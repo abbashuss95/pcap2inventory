@@ -1,0 +1,6 @@
+id,name,level,purpose,subnets,asset_count,assets,target_sl,notes
+Z1,Basic control,1,Controllers and field devices that run the physical process (Purdue levels 0-1).,192.168.10.0/24,7,"A003 plc-intake, A004 plc-filter, A005 plc-pump, A006 rio-filter, A007 rtu-reservoir, A015 et200sp-intake, A016 sw-core-01",,
+Z2,Building automation,1,"Building management controllers and their workstation (HVAC, lighting, access).",192.168.40.0/24,2,"A012 bas-ctrl-01, A013 bas-ws-01",,
+Z3,Supervisory control A,2,"HMIs, SCADA servers and engineering workstations that watch and change the process (level 2).",192.168.10.0/24,1,A008 192.168.10.77,,
+Z4,Supervisory control B,2,"HMIs, SCADA servers and engineering workstations that watch and change the process (level 2).",192.168.20.0/24,3,"A009 hmi-01, A010 hmi-02, A011 ews-01",,
+Z5,Site operations,3,"Historians, OPC/data servers and site infrastructure services (level 3).",172.16.30.0/24,2,"A002 hist-01, A001 dc-01",,

@@ -25,6 +25,9 @@ python scripts/build_web.py        # regenerate the browser page
 
 CI fails if `examples/`, `samples/` or `web/` are out of date.
 
+The pictures in `docs/images/` are real screenshots of the generated report, browser page and workbook, taken with
+headless Chromium (and LibreOffice for the workbook). Retake them when the look of an output changes.
+
 ## Adding a protocol
 
 1. Add it to `pcap2inventory/protocols/registry.py` with its ports, category and a one-sentence description.

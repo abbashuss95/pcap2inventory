@@ -1,24 +1,24 @@
-client,server,protocol,category,transport,port,packets,bytes,operations,details,recognised_by,first_seen,last_seen
-A006 plc-filter,A008 rio-filter,Modbus/TCP,industrial,tcp,502,482,33787,"read 119, write 119","FC2 Read Discrete Inputs x119, FC15 Write Multiple Coils x119",payload,2026-01-15 08:00:02 UTC,2026-01-15 08:09:59 UTC
-A010 hmi-01,A007 plc-pump,EtherNet/IP,industrial,tcp,44818,254,28052,"read 118, write 5, session 1","Read Tag x118, Write Tag x5, RegisterSession x1",payload,2026-01-15 08:00:04 UTC,2026-01-15 08:09:59 UTC
-A010 hmi-01,A006 plc-filter,Modbus/TCP,industrial,tcp,502,252,19574,"read 118, write 5","FC3 Read Holding Registers x118, FC6 Write Single Register x5",payload,2026-01-15 08:00:03 UTC,2026-01-15 08:09:59 UTC
-A010 hmi-01,A005 plc-intake,S7comm,industrial,tcp,102,246,21444,"read 118, session 2","Read variable x118, Setup communication x1, COTP connect x1",payload,2026-01-15 08:00:03 UTC,2026-01-15 08:09:59 UTC
-A004 hist-01,A010 hmi-01,OPC UA,industrial,tcp,4840,134,11505,"read 60, session 4","Publish x59, Hello x1, OpenSecureChannel (security policy None) x1, CreateSession x1, ActivateSession x1, CreateSubscription x1",payload,2026-01-15 08:00:06 UTC,2026-01-15 08:09:59 UTC
-A011 hmi-02,A009 rtu-reservoir,DNP3,industrial,tcp,20000,126,10486,"read 59, write 1","Read x59, Direct Operate x1",payload,2026-01-15 08:00:04 UTC,2026-01-15 08:09:59 UTC
-A014 bas-ws-01,A013 bas-ctrl-01,BACnet/IP,building,udp,47808,82,5405,"read 40, write 1","ReadProperty x40, WriteProperty x1",payload,2026-01-15 08:00:08 UTC,2026-01-15 08:09:53 UTC
-A001 LAPTOP-OPS07,A012 ews-01,RDP,remote_access,tcp,3389,46,3428,,,port,2026-01-15 08:06:40 UTC,2026-01-15 08:07:05 UTC
-A012 ews-01,A005 plc-intake,S7comm,industrial,tcp,102,26,2658,"program 5, session 2, control 2, identify 1","Download block x3, Setup communication x1, CPU functions (SZL read) x1, PLC stop x1, Request download x1, Download ended x1, PLC control: start (P_PROGRAM) x1, COTP connect x1",payload,2026-01-15 08:03:20 UTC,2026-01-15 08:03:25 UTC
-A012 ews-01,A003 dc-01,DNS,infrastructure,udp,53,24,2266,,,port,2026-01-15 08:00:02 UTC,2026-01-15 08:00:02 UTC
-A012 ews-01,A007 plc-pump,Telnet,remote_access,tcp,23,12,752,,,port,2026-01-15 08:03:40 UTC,2026-01-15 08:03:50 UTC
-A010 hmi-01,A003 dc-01,NTP,infrastructure,udp,123,10,940,,,port,2026-01-15 08:00:10 UTC,2026-01-15 08:08:10 UTC
-A012 ews-01,A003 dc-01,NTP,infrastructure,udp,123,10,940,,,port,2026-01-15 08:00:10 UTC,2026-01-15 08:08:10 UTC
-A004 hist-01,A003 dc-01,NTP,infrastructure,udp,123,10,940,,,port,2026-01-15 08:00:10 UTC,2026-01-15 08:08:10 UTC
-A011 hmi-02,A003 dc-01,NTP,infrastructure,udp,123,10,940,,,port,2026-01-15 08:00:10 UTC,2026-01-15 08:08:10 UTC
-A012 ews-01,A007 plc-pump,HTTP,web,tcp,80,8,581,,,port,2026-01-15 08:04:00 UTC,2026-01-15 08:04:01 UTC
-A001 LAPTOP-OPS07,A015 203.0.113.10,HTTPS,web,tcp,443,8,602,,,port,2026-01-15 08:00:40 UTC,2026-01-15 08:00:41 UTC
-A012 ews-01,A016 203.0.113.80,HTTPS,web,tcp,443,8,602,,,port,2026-01-15 08:04:20 UTC,2026-01-15 08:04:22 UTC
-A001 LAPTOP-OPS07,A004 hist-01,MS-SQL,database,tcp,1433,8,548,,,port,2026-01-15 08:01:00 UTC,2026-01-15 08:01:01 UTC
-A012 ews-01,A006 plc-filter,Modbus/TCP,industrial,tcp,502,8,530,identify 1,FC43 Read Device Identification x1,payload,2026-01-15 08:03:30 UTC,2026-01-15 08:03:31 UTC
-A001 LAPTOP-OPS07,A006 plc-filter,Modbus/TCP,industrial,tcp,502,8,493,write 1,FC16 Write Multiple Registers x1,payload,2026-01-15 08:07:30 UTC,2026-01-15 08:07:31 UTC
-A001 LAPTOP-OPS07,A002 10.0.50.40,SMB,windows,tcp,445,8,608,,,port,2026-01-15 08:00:30 UTC,2026-01-15 08:00:31 UTC
-A012 ews-01,A007 plc-pump,EtherNet/IP,industrial,udp,44818,2,202,identify 1,ListIdentity x1,payload,2026-01-15 08:03:32 UTC,2026-01-15 08:03:32 UTC
+client,server,client_key,server_key,protocol,category,transport,port,packets,bytes,operations,details,recognised_by,first_seen,last_seen
+A006 plc-filter,A008 rio-filter,192.168.10.11,192.168.10.20,Modbus/TCP,industrial,tcp,502,482,33787,"read 119, write 119","FC2 Read Discrete Inputs x119, FC15 Write Multiple Coils x119",payload,2026-01-15 08:00:02 UTC,2026-01-15 08:09:59 UTC
+A010 hmi-01,A007 plc-pump,192.168.20.11,192.168.10.12,EtherNet/IP,industrial,tcp,44818,254,28052,"read 118, write 5, session 1","Read Tag x118, Write Tag x5, RegisterSession x1",payload,2026-01-15 08:00:04 UTC,2026-01-15 08:09:59 UTC
+A010 hmi-01,A006 plc-filter,192.168.20.11,192.168.10.11,Modbus/TCP,industrial,tcp,502,252,19574,"read 118, write 5","FC3 Read Holding Registers x118, FC6 Write Single Register x5",payload,2026-01-15 08:00:03 UTC,2026-01-15 08:09:59 UTC
+A010 hmi-01,A005 plc-intake,192.168.20.11,192.168.10.10,S7comm,industrial,tcp,102,246,21444,"read 118, session 2","Read variable x118, Setup communication x1, COTP connect x1",payload,2026-01-15 08:00:03 UTC,2026-01-15 08:09:59 UTC
+A004 hist-01,A010 hmi-01,172.16.30.10,192.168.20.11,OPC UA,industrial,tcp,4840,134,11505,"read 60, session 4","Publish x59, Hello x1, OpenSecureChannel (security policy None) x1, CreateSession x1, ActivateSession x1, CreateSubscription x1",payload,2026-01-15 08:00:06 UTC,2026-01-15 08:09:59 UTC
+A011 hmi-02,A009 rtu-reservoir,192.168.20.12,192.168.10.30,DNP3,industrial,tcp,20000,126,10486,"read 59, write 1","Read x59, Direct Operate x1",payload,2026-01-15 08:00:04 UTC,2026-01-15 08:09:59 UTC
+A014 bas-ws-01,A013 bas-ctrl-01,192.168.40.6,192.168.40.5,BACnet/IP,building,udp,47808,82,5405,"read 40, write 1","ReadProperty x40, WriteProperty x1",payload,2026-01-15 08:00:08 UTC,2026-01-15 08:09:53 UTC
+A001 LAPTOP-OPS07,A012 ews-01,10.0.50.23,192.168.20.50,RDP,remote_access,tcp,3389,46,3428,,,port,2026-01-15 08:06:40 UTC,2026-01-15 08:07:05 UTC
+A012 ews-01,A005 plc-intake,192.168.20.50,192.168.10.10,S7comm,industrial,tcp,102,26,2658,"program 5, session 2, control 2, identify 1","Download block x3, Setup communication x1, CPU functions (SZL read) x1, PLC stop x1, Request download x1, Download ended x1, PLC control: start (P_PROGRAM) x1, COTP connect x1",payload,2026-01-15 08:03:20 UTC,2026-01-15 08:03:25 UTC
+A012 ews-01,A003 dc-01,192.168.20.50,172.16.30.5,DNS,infrastructure,udp,53,24,2266,,,port,2026-01-15 08:00:02 UTC,2026-01-15 08:00:02 UTC
+A012 ews-01,A007 plc-pump,192.168.20.50,192.168.10.12,Telnet,remote_access,tcp,23,12,752,,,port,2026-01-15 08:03:40 UTC,2026-01-15 08:03:50 UTC
+A010 hmi-01,A003 dc-01,192.168.20.11,172.16.30.5,NTP,infrastructure,udp,123,10,940,,,port,2026-01-15 08:00:10 UTC,2026-01-15 08:08:10 UTC
+A012 ews-01,A003 dc-01,192.168.20.50,172.16.30.5,NTP,infrastructure,udp,123,10,940,,,port,2026-01-15 08:00:10 UTC,2026-01-15 08:08:10 UTC
+A004 hist-01,A003 dc-01,172.16.30.10,172.16.30.5,NTP,infrastructure,udp,123,10,940,,,port,2026-01-15 08:00:10 UTC,2026-01-15 08:08:10 UTC
+A011 hmi-02,A003 dc-01,192.168.20.12,172.16.30.5,NTP,infrastructure,udp,123,10,940,,,port,2026-01-15 08:00:10 UTC,2026-01-15 08:08:10 UTC
+A012 ews-01,A007 plc-pump,192.168.20.50,192.168.10.12,HTTP,web,tcp,80,8,581,,,port,2026-01-15 08:04:00 UTC,2026-01-15 08:04:01 UTC
+A001 LAPTOP-OPS07,A015 203.0.113.10,10.0.50.23,203.0.113.10,HTTPS,web,tcp,443,8,602,,,port,2026-01-15 08:00:40 UTC,2026-01-15 08:00:41 UTC
+A012 ews-01,A016 203.0.113.80,192.168.20.50,203.0.113.80,HTTPS,web,tcp,443,8,602,,,port,2026-01-15 08:04:20 UTC,2026-01-15 08:04:22 UTC
+A001 LAPTOP-OPS07,A004 hist-01,10.0.50.23,172.16.30.10,MS-SQL,database,tcp,1433,8,548,,,port,2026-01-15 08:01:00 UTC,2026-01-15 08:01:01 UTC
+A012 ews-01,A006 plc-filter,192.168.20.50,192.168.10.11,Modbus/TCP,industrial,tcp,502,8,530,identify 1,FC43 Read Device Identification x1,payload,2026-01-15 08:03:30 UTC,2026-01-15 08:03:31 UTC
+A001 LAPTOP-OPS07,A006 plc-filter,10.0.50.23,192.168.10.11,Modbus/TCP,industrial,tcp,502,8,493,write 1,FC16 Write Multiple Registers x1,payload,2026-01-15 08:07:30 UTC,2026-01-15 08:07:31 UTC
+A001 LAPTOP-OPS07,A002 10.0.50.40,10.0.50.23,10.0.50.40,SMB,windows,tcp,445,8,608,,,port,2026-01-15 08:00:30 UTC,2026-01-15 08:00:31 UTC
+A012 ews-01,A007 plc-pump,192.168.20.50,192.168.10.12,EtherNet/IP,industrial,udp,44818,2,202,identify 1,ListIdentity x1,payload,2026-01-15 08:03:32 UTC,2026-01-15 08:03:32 UTC

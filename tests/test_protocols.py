@@ -130,3 +130,31 @@ def test_dns_answer_names_an_address():
 
 def test_unknown_port_is_ignored():
     assert classify(tcp_pkt(b"hello", 31337)) is None
+
+
+def test_closed_ports_are_not_services(tmp_path):
+    """A SYN answered by RST, or by nothing, must not make the target look like it runs that service."""
+    from pcap2inventory.analyzer import analyze
+
+    cap = ms.Capture()
+    scanner = ms.Host("scanner", "192.168.1.50", "00:1e:67:00:00:50", None)
+    plc = ms.Host("plc", "192.168.1.20", "00:0e:8c:00:00:01", None)
+    t = 1000.0
+    for i, port in enumerate([21, 23, 80, 102, 502, 2404, 20000, 44818, 3389, 5900, 22, 445]):
+        target = plc if port in (23, 21, 80) else ms.Host(f"h{i}", f"192.168.1.{100 + i}", "00:00:00:00:00:01", None)
+        cap.ip_frame(t, scanner, target, 6, ms.tcp(scanner.ip, target.ip, 40000 + i, port, 1, 0, 0x02))
+        if target is plc:  # the PLC resets the connection: port closed
+            cap.ip_frame(t + 0.001, plc, scanner, 6, ms.tcp(plc.ip, scanner.ip, port, 40000 + i, 0, 2, 0x14))
+        t += 0.1
+    # a real Modbus exchange so the PLC has a genuine service
+    s = ms.TcpSession(cap, scanner, plc, 502, t + 1)
+    s.exchange(t + 1.1, ms.modbus(1, 1, struct.pack("!BHH", 3, 0, 1)), ms.modbus(1, 1, b"\x03\x02\x00\x01"))
+    cap.write_pcap(tmp_path / "scan.pcap")
+
+    inv = analyze(tmp_path / "scan.pcap")
+    p = inv.assets[plc.ip]
+    assert set(p.served) == {"Modbus/TCP"}  # no Telnet, FTP or HTTP
+    assert not any(f.title.startswith("Unencrypted management") for f in inv.findings)
+    assert not any(k.startswith("192.168.1.1") and k != "192.168.1.1" for k in inv.assets)  # silent hosts dropped
+    scan = next(f for f in inv.findings if f.title == "Possible network scanning")
+    assert scanner.ip in scan.assets[0]

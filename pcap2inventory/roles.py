@@ -66,6 +66,17 @@ def _payload_verified(inv: Inventory, a: Asset, protocols: set[str]) -> bool:
     )
 
 
+UNUSUAL_VENDORS = ("raspberry pi", "espressif", "arduino", "locally administered or randomised")
+
+
+def _unusual_hardware(a: Asset) -> None:
+    """Hobby boards and randomised MACs are rare in plant equipment: lower confidence and say why."""
+    vendor = (a.vendor or "").lower()
+    if any(v in vendor for v in UNUSUAL_VENDORS) and a.role not in ("External / internet host", "Router / gateway"):
+        a.confidence = "low"
+        a.evidence.append(f"MAC vendor is '{a.vendor}', which is unusual for plant equipment: check who installed it")
+
+
 def assign_roles(inv: Inventory) -> None:
     assets = inv.assets
     # pass 1: controllers are recognised from what they serve
@@ -78,6 +89,9 @@ def assign_roles(inv: Inventory) -> None:
 
     for a in assets.values():
         _assign(inv, a, controllers)
+        _unusual_hardware(a)
+        if len(a.unanswered) >= 3:
+            a.evidence.append(f"Tried {len(a.unanswered)} services that never answered (closed ports or silent hosts)")
 
 
 def _set(a: Asset, role: str, confidence: str, evidence: list[str]) -> None:

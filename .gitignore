@@ -14,4 +14,5 @@ dist/
 *.cap
 *.pcap.gz
 !samples/demo-water-plant.pcap
+!samples/demo-water-plant-week2.pcap
 !pcap2inventory/data/demo-water-plant.pcap

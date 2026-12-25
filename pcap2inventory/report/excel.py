@@ -47,6 +47,13 @@ def write_excel(data: dict, path: Path) -> Path:
                 cell = ws.cell(row=r, column=c, value=v)
                 cell.alignment = wrap
         ws.freeze_panes = "B2"
+        # print-ready: landscape, all columns on one page width, header row on every page
+        ws.page_setup.orientation = "landscape"
+        ws.page_setup.paperSize = ws.PAPERSIZE_A4
+        ws.sheet_properties.pageSetUpPr.fitToPage = True
+        ws.page_setup.fitToWidth = 1
+        ws.page_setup.fitToHeight = 0
+        ws.print_title_rows = "1:1"
         last_col = get_column_letter(len(headers) + len(extra))
         ws.auto_filter.ref = f"A1:{last_col}{max(1, len(rows) + 1)}"
         ws.row_dimensions[1].height = 32
@@ -75,7 +82,9 @@ def write_excel(data: dict, path: Path) -> Path:
                    "after you check each device on site."),
         ("Zones", "Suggested zones. Decide the target security level (SL-T) in your risk assessment."),
         ("Conduits", "Every path between zones that was seen, with protocols. Use it to write firewall rules."),
-        ("Findings", "Things worth checking, each tied to IEC 62443-3-3 system requirements."),
+        ("Findings", "Things worth checking, each tied to IEC 62443-3-3 system requirements, related NCA OTCC "
+                     "controls and MITRE ATT&CK for ICS techniques."),
+        ("Changes", "Only when a baseline was given: new devices, devices not seen any more, and new connections."),
         ("Conversations", "Every client-server conversation, for detailed review."),
         ("Glossary", "Plain-language meaning of the terms used here, in English and Arabic."),
     ]
@@ -116,11 +125,20 @@ def write_excel(data: dict, path: Path) -> Path:
     ws = wb.create_sheet("Findings")
     fcols = [("id", "ID", 6), ("severity", "Severity", 10), ("title", "Finding", 34), ("summary", "What was seen", 50),
              ("why", "Why it matters", 50), ("recommendation", "What to do", 50), ("iec62443", "IEC 62443-3-3", 30),
+             ("otcc", "Related NCA OTCC controls", 40), ("attack_ics", "MITRE ATT&CK for ICS", 30),
              ("evidence", "Evidence", 70)]
     frows = [[("\n".join(f[k]) if isinstance(f[k], list) else f[k]) for k, _, _ in fcols] for f in data["findings"]]
     table(ws, [h for _, h, _ in fcols], frows, [w for _, _, w in fcols], [("Status", 14), ("Owner", 14)])
     for r, f in enumerate(data["findings"], 2):
         ws.cell(row=r, column=2).fill = PatternFill("solid", fgColor=SEV_FILLS[f["severity"]])
+
+    # Changes since a baseline (only when --baseline was used)
+    if data.get("changes"):
+        ws = wb.create_sheet("Changes")
+        kcols = [("change", "Change", 20), ("item", "Device or connection", 50), ("before", "Before", 30),
+                 ("now", "Now", 40), ("why_it_matters", "Why it matters", 60)]
+        table(ws, [h for _, h, _ in kcols], [[r[k] for k, _, _ in kcols] for r in data["changes"]["rows"]],
+              [w for _, _, w in kcols], [("Explained? (yes / no)", 16), ("Notes", 30)])
 
     # Conversations
     ws = wb.create_sheet("Conversations")

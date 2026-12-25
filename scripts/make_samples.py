@@ -8,6 +8,9 @@ the capture can also serve as a test fixture.
     python scripts/make_samples.py            # writes samples/demo-water-plant.pcap
     python scripts/make_samples.py --pcapng   # also writes a pcapng copy (used by tests)
 
+It also writes demo-water-plant-week2.pcap: the same plant one week later, after the laptop and the internet
+access were removed and an unknown Raspberry Pi appeared. Use it to try `--baseline`.
+
 The output is deterministic: running it twice gives identical files.
 """
 
@@ -370,10 +373,10 @@ def pn_cyclic(src_mac, dst_mac, counter):
 
 # --------------------------------------------------------------------------- the scenario
 
-def build() -> Capture:
+def build(week2: bool = False) -> Capture:
     cap = Capture()
     rng = cap.rng
-    t0 = BASE_TS
+    t0 = BASE_TS + (7 * 86400 if week2 else 0)
     end = t0 + DURATION
 
     # every host announces itself with ARP for its gateway; the router answers
@@ -543,6 +546,21 @@ def build() -> Capture:
                  b"HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n<html>Module status</html>")
     web.close(t0 + 241)
 
+    if week2:
+        # a week later the laptop and the internet access are gone, but an unknown Raspberry Pi
+        # has been plugged into the control network and reads (and once writes) plc-filter
+        pi = Host("unknown-pi", "192.168.10.77", "b8:27:eb:10:00:77", 10)
+        cap.add(t0 + 0.9, arp(pi, pi.gateway, pi.vlan))
+        sess = TcpSession(cap, pi, H["plc-filter"], 502, t0 + 100)
+        for n, t in enumerate(range(100, DURATION - 10, 30)):
+            sess.exchange(t0 + t + 0.2, modbus(n, 1, struct.pack("!BHH", 3, 0, 20)),
+                          modbus(n, 1, bytes([3, 40]) + bytes(40)))
+        sess.exchange(t0 + 480.3, modbus(99, 1, struct.pack("!BHH", 6, 41, 0)), modbus(99, 1, struct.pack("!BHH", 6, 41, 0)))
+        sess.close(end - 2)
+        for s in (s7, mb, en, ua, rio, dn):
+            s.close(end - 1)
+        return cap
+
     # ews-01 reaches a vendor portal on the internet
     vp = TcpSession(cap, ews, H["vendor-portal"], 443, t0 + 260)
     vp.exchange(t0 + 260.1, b"\x16\x03\x01\x00\x40" + bytes(64), b"\x16\x03\x03\x00\x40" + bytes(64))
@@ -586,6 +604,9 @@ def main(argv=None) -> int:
     if args.pcapng:
         cap.write_pcapng(out / "demo-water-plant.pcapng")
         print(f"wrote {out / 'demo-water-plant.pcapng'}")
+    week2 = build(week2=True)
+    week2.write_pcap(out / "demo-water-plant-week2.pcap")
+    print(f"wrote {out / 'demo-water-plant-week2.pcap'} ({len(week2.frames)} frames)")
     return 0
 
 

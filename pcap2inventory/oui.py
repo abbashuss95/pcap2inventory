@@ -14,7 +14,7 @@ def _table() -> dict[str, str]:
     for line in gzip.decompress(raw).decode("utf-8").splitlines():
         if line and not line.startswith("#"):
             prefix, _, org = line.partition("\t")
-            table[prefix] = org
+            table[prefix] = org.strip().rstrip(",")
     return table
 
 
