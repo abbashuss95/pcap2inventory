@@ -30,7 +30,7 @@ input[type=search]{width:100%;max-width:360px;padding:8px 10px;border:1px solid 
 .muted{color:var(--muted)}dl{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:6px 14px;margin:0}dt{font-weight:600}dd{margin:0;overflow-wrap:anywhere}@media (max-width:560px){dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:8px}}
 .ar{direction:rtl;text-align:right;font-family:"Segoe UI",Tahoma,sans-serif}
 footer{text-align:center;color:var(--muted);font-size:13px}
-@media print{header{background:#fff;color:#000}section{break-inside:avoid}.tw{max-height:none}}
+@page{size:A4 landscape;margin:12mm}@media print{body{background:#fff;font-size:11px;padding:0 6mm}header{background:#fff;color:#000;padding:0 0 8px}main{max-width:none;padding:0}section{border:none;border-radius:0;padding:0;margin:0 0 14px}h2{break-after:avoid}.f,.card,tr,dl,.legend{break-inside:avoid}nav.toc,input[type=search]{display:none}.tw{max-height:none;overflow:visible;border:none}table{font-size:8.5px;table-layout:auto}th,td{padding:2px 4px;white-space:normal;overflow-wrap:break-word}th{position:static}.pill{white-space:nowrap;padding:0 5px}.diag{overflow:visible}.diag svg{min-width:0;width:100%;height:auto;max-height:170mm}details>ul{display:block}a{color:inherit}}
 </style></head>
 <body><header><h1>OT asset inventory and zones draft</h1>
 <p>demo-water-plant-week2.pcap · 2026-01-22 08:00:00 UTC to 2026-01-22 08:09:59 UTC · 2032 packets ·
@@ -74,6 +74,7 @@ MAC, so their vendor is unknown.</dd>
 behaviour and can be wrong, for example when one computer is both an HMI and an engineering workstation.</dd>
 </dl></section>
 <footer>pcap2inventory · open-source · passive OT asset discovery</footer></main><script>
+window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true;});});
 document.querySelectorAll('table.sortable').forEach(function(t){
   t.querySelectorAll('th').forEach(function(th,i){th.addEventListener('click',function(){
     var rows=Array.from(t.tBodies[0].rows),asc=th.dataset.asc!=='1';th.dataset.asc=asc?'1':'0';

@@ -36,8 +36,20 @@ jobs:
           python scripts/build_examples.py
           python scripts/build_web.py
           git diff --exit-code -- examples ':!examples/**/*.xlsx' docs/images/zones-diagram.svg web
+      - name: Printed report keeps all text on the page
+        if: matrix.python-version == '3.12'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q poppler-utils
+          CHROME=$(command -v google-chrome || command -v chromium || command -v chromium-browser)
+          for d in demo-water-plant demo-week2-changes; do
+            "$CHROME" --headless=new --no-sandbox --disable-gpu --no-pdf-header-footer \
+              --print-to-pdf="$PWD/$d-print.pdf" "file://$PWD/examples/$d/report.html"
+            python scripts/check_print.py "$d-print.pdf" "examples/$d/inventory.json"
+          done
       - uses: actions/upload-artifact@v4
         if: matrix.python-version == '3.12'
         with:
           name: demo-report
-          path: demo-report/
+          path: |
+            demo-report/
+            *-print.pdf

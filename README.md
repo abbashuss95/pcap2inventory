@@ -120,7 +120,8 @@ also works: it installs everything and builds the demo report in a cloud workspa
 
 ### The HTML report
 
-One page that opens offline. It starts with a summary and a short *how to read this report*:
+One page that opens offline, and prints cleanly on A4 landscape. It starts with a summary and a short *how to read
+this report*:
 
 <p align="center"><img src="docs/images/report-summary.png" alt="Report summary" width="820"></p>
 
