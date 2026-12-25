@@ -66,7 +66,7 @@ font:600 14px system-ui,sans-serif;cursor:pointer;margin:4px 8px 4px 0}button.se
 button:disabled{opacity:.5;cursor:default}input[type=file]{display:none}
 #drop{border:2px dashed #90a4ae;border-radius:12px;padding:26px;text-align:center;color:#5f6b7a;margin-top:10px}
 #drop.over{background:#e3f2fd;border-color:#1565c0}#status{font-size:14px;color:#5f6b7a;min-height:22px}
-#downloads a{margin-right:12px;font-size:14px}iframe{width:100%;height:80vh;border:1px solid #dfe3e8;border-radius:12px;background:#fff}
+#downloads{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;font-size:14px}#downloads a{overflow-wrap:anywhere}iframe{width:100%;height:80vh;border:1px solid #dfe3e8;border-radius:12px;background:#fff}
 .ar{direction:rtl;text-align:right}small{color:#5f6b7a}
 </style></head><body>
 <header><h1>pcap2inventory: try it in your browser</h1>
