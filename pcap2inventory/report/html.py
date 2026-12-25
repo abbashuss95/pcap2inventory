@@ -19,7 +19,7 @@ header p{margin:0;opacity:.85}main{max-width:1180px;margin:0 auto;padding:24px 2
 section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:0 0 20px}
 h2{margin:0 0 12px;font-size:20px}h3{margin:0 0 6px;font-size:16px}
 .note{background:#fff8e1;border:1px solid #ffe082;border-radius:8px;padding:10px 14px;margin:0 0 16px;font-size:14px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
 .card{border:1px solid var(--line);border-radius:10px;padding:12px 14px}.card b{display:block;font-size:26px}
 .card span{color:var(--muted);font-size:13px}
 .f{border-left:5px solid;border-radius:8px;background:#fafbfc;padding:12px 16px;margin:0 0 12px}
@@ -35,6 +35,7 @@ th{background:#eef2f6;position:sticky;top:0;cursor:pointer;white-space:nowrap}tr
 .pill{display:inline-block;padding:1px 8px;border-radius:10px;font-size:12px;font-weight:600;color:#fff}
 .c-high{background:#2e7d32}.c-medium{background:#f9a825}.c-low{background:#c62828}
 input[type=search]{width:100%;max-width:360px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:0 0 10px;font:inherit}
+.diag{overflow-x:auto}.diag svg{min-width:860px}
 .legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin:8px 0 0}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
 .muted{color:var(--muted)}dl{display:grid;grid-template-columns:200px 1fr;gap:6px 14px;margin:0}dt{font-weight:600}dd{margin:0}
@@ -47,7 +48,8 @@ JS = """
 document.querySelectorAll('table.sortable').forEach(function(t){
   t.querySelectorAll('th').forEach(function(th,i){th.addEventListener('click',function(){
     var rows=Array.from(t.tBodies[0].rows),asc=th.dataset.asc!=='1';th.dataset.asc=asc?'1':'0';
-    rows.sort(function(a,b){var x=a.cells[i].innerText,y=b.cells[i].innerText,nx=parseFloat(x),ny=parseFloat(y);
+    rows.sort(function(a,b){var x=a.cells[i].innerText.trim(),y=b.cells[i].innerText.trim(),nx=parseFloat(x),ny=parseFloat(y);
+      if(!x!==!y)return x?-1:1;
       if(!isNaN(nx)&&!isNaN(ny)&&/^[0-9.]+$/.test(x)&&/^[0-9.]+$/.test(y))return asc?nx-ny:ny-nx;
       return asc?x.localeCompare(y,undefined,{numeric:true}):y.localeCompare(x,undefined,{numeric:true});});
     rows.forEach(function(r){t.tBodies[0].appendChild(r);});});});});
@@ -157,8 +159,9 @@ Red paths are the ones to look at.</li>
 <section id="findings"><h2>Findings</h2>{findings_html}</section>{changes_html}
 <section id="zones-diagram"><h2>Suggested zones and conduits (IEC 62443-3-2 draft)</h2>
 <p class="muted">Zones group devices by function (Purdue level) and subnet. Lines are conduits: the paths seen between
-zones. Red lines skip levels, reach the internet, or carry remote access or clear-text admin. Hover a box for details.</p>
-{render_svg(data)}<div class="legend">{legend}</div></section>
+zones. Red lines skip levels, reach the internet, or carry remote access or clear-text admin. Hover a box for details
+(on a phone, swipe sideways to see the whole diagram).</p>
+<div class="diag">{render_svg(data)}</div><div class="legend">{legend}</div></section>
 <section id="assets-list"><h2>Assets</h2><input type="search" id="q" placeholder="Filter: type an IP, vendor, role or protocol">
 {_table(data["assets"], asset_cols, "assets")}</section>
 <section id="zones"><h2>Zones</h2>{_table(data["zones"], zone_cols)}</section>
