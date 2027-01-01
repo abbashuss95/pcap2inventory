@@ -155,7 +155,7 @@ during the capture.</div>
 Red paths are the ones to look at.</li>
 <li><b>Assets</b>: every device seen, with its suggested role and why. Check the low-confidence ones on site.</li>
 <li><b>Conduits</b>: every path between zones with its protocols. Compare it with your firewall rules.</li>
-<li>Download <b>inventory.xlsx</b> from the same folder to start an asset register and a zones worksheet.</li>
+<li>Download <b>inventory_EN.xlsx</b> (or <b>inventory_AR.xlsx</b>, with the Field Guide in Arabic) from the same folder to start an asset register and a zones worksheet.</li>
 </ol></section>
 <section id="findings"><h2>Findings</h2>{findings_html}</section>{changes_html}
 <section id="zones-diagram"><h2>Suggested zones and conduits (IEC 62443-3-2 draft)</h2>

@@ -28,11 +28,11 @@ def write_all(inv: Inventory, outdir: str | Path, formats: tuple[str, ...] = FOR
         written.append(write_html(data, out / "report.html"))
     if "xlsx" in formats:
         try:
-            from .excel import write_excel
+            from .excel import write_excel_pair
         except ImportError:  # pragma: no cover - openpyxl is a normal dependency
             pass
         else:
-            written.append(write_excel(data, out / "inventory.xlsx"))
+            written += write_excel_pair(data, out)
     if "csv" in formats:
         written += write_csvs(data, out)
     if "json" in formats:

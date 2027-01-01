@@ -46,8 +46,8 @@ def run_capture(path, outdir="/home/pyodide/out"):
     write_csvs(data, out)
     write_markdown(data, out / "report.md")
     try:
-        from pcap2inventory.report.excel import write_excel
-        write_excel(data, out / "inventory.xlsx")
+        from pcap2inventory.report.excel import write_excel_pair
+        write_excel_pair(data, out)
     except Exception:
         pass
     return json.dumps({"files": sorted(p.name for p in out.iterdir()), "summary": data["summary"]})

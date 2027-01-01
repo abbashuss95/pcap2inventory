@@ -38,8 +38,9 @@ def test_every_excel_sheet_fits_the_page_width(tmp_path, demo_inventory):
     from pcap2inventory.report import write_all
 
     write_all(demo_inventory, tmp_path, formats=("xlsx",))
-    wb = openpyxl.load_workbook(tmp_path / "inventory.xlsx")
-    for ws in wb.worksheets:
-        assert ws.sheet_properties.pageSetUpPr.fitToPage, ws.title
-        assert ws.page_setup.fitToWidth == 1, ws.title
-        assert min(ws.page_margins.left, ws.page_margins.right) >= 0.25, ws.title
+    for name in ("inventory_EN.xlsx", "inventory_AR.xlsx"):
+        wb = openpyxl.load_workbook(tmp_path / name)
+        for ws in wb.worksheets:
+            assert ws.sheet_properties.pageSetUpPr.fitToPage, ws.title
+            assert ws.page_setup.fitToWidth == 1, ws.title
+            assert min(ws.page_margins.left, ws.page_margins.right) >= 0.25, ws.title

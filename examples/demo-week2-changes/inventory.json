@@ -1,7 +1,7 @@
 {
   "tool": {
     "name": "pcap2inventory",
-    "version": "0.2.0"
+    "version": "0.3.0"
   },
   "disclaimer": "Roles, zones and conduits are suggestions from passive traffic analysis. Confirm them with people who know the site before using them in a design or an assessment.",
   "capture": {

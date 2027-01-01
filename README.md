@@ -38,7 +38,7 @@ it afterwards, so nothing is ever sent to the fragile control devices. pcap2inve
 | **An asset list** | Every device seen, its vendor, what it is likely to be (PLC, HMI, engineering workstation...) and *why* the tool thinks so |
 | **Draft zones and conduits** | The IEC 62443 way of splitting a site into protected groups and the paths between them, drawn as a diagram |
 | **Findings in plain language** | For example *"an office laptop sent a write command straight to a PLC"*, with what to do, the IEC 62443-3-3 requirement, related NCA OTCC controls and MITRE ATT&CK for ICS techniques |
-| **An Excel workbook** | A ready start for an asset register and a zones worksheet, with empty columns to fill in on site |
+| **An Excel workbook** | A ready start for an asset register, in the same layout as the [OT Asset Inventory](https://github.com/abbashuss95/ot-asset-register-kit): grey columns from the traffic, coloured columns to fill in on site. Comes twice, with the Field Guide in English or Arabic |
 | **A change list** (optional) | What is new or gone since an earlier capture of the same site |
 
 ```mermaid
@@ -49,7 +49,7 @@ flowchart LR
     D --> E["Draft zones<br/>and conduits"]
     E --> F["Findings<br/>62443 · OTCC · ATT&CK"]
     F --> G["report.html"]
-    F --> H["inventory.xlsx"]
+    F --> H["inventory_EN.xlsx<br/>inventory_AR.xlsx"]
     F --> I["CSV · JSON · report.md"]
 ```
 
@@ -67,7 +67,8 @@ All three ways use a demo capture of a **fictional** water treatment plant, so y
 - **[Sample report on GitHub](examples/demo-water-plant/report.md):** findings, diagram and tables, drawn right here.
 - **Full HTML report:** download [`report.html`](examples/demo-water-plant/report.html) and open it in any browser,
   or view it online at <https://abbashuss95.github.io/pcap2inventory/examples/demo-water-plant/report.html>.
-- **Excel workbook:** download [`inventory.xlsx`](examples/demo-water-plant/inventory.xlsx).
+- **Excel workbook:** download [`inventory_EN.xlsx`](examples/demo-water-plant/inventory_EN.xlsx) (Field Guide in
+  English) or [`inventory_AR.xlsx`](examples/demo-water-plant/inventory_AR.xlsx) (Field Guide in Arabic).
 - **Change list:** [the same plant one week later](examples/demo-week2-changes/report.md), compared with the first capture.
 
 ### 2. Run it in your browser (nothing to install)
@@ -111,7 +112,8 @@ pcap2inventory my-capture.pcapng -o my-site
 pcap2inventory next-month.pcapng -o my-site-2 --baseline my-site
 ```
 
-Every run writes a folder with `report.html`, `inventory.xlsx`, CSV files, `inventory.json` and `report.md`.
+Every run writes a folder with `report.html`, `inventory_EN.xlsx`, `inventory_AR.xlsx`, CSV files, `inventory.json`
+and `report.md`.
 
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/abbashuss95/pcap2inventory?quickstart=1)
 also works: it installs everything and builds the demo report in a cloud workspace.
@@ -141,12 +143,23 @@ demo, an unknown Raspberry Pi appears on the control network a week later:
 
 ### The Excel workbook
 
-Sheets: *Read me, Assets, Zones, Conduits, Findings, Conversations, Glossary* (and *Changes* with `--baseline`).
-The blue-grey columns on the right are left empty for you: *Confirmed role, Owner, Location, Criticality* on Assets,
-*Target SL* on Zones, *Allowed?* on Conduits. Every sheet prints on A4 landscape.
+The workbook has the same layout as the OT Asset Inventory in
+[ot-asset-register-kit](https://github.com/abbashuss95/ot-asset-register-kit): a title in row 1, notes in rows 2-3,
+headers in row 4 and one row per device from row 5, in Calibri 10.
 
-<p align="center"><img src="docs/images/excel-assets.png" alt="Assets sheet" width="820"></p>
+- **Header colours:** grey = filled by pcap2inventory from the traffic. The coloured columns on the right are for you
+  to fill on site, by priority: red = High (*Confirmed Role, Model, Criticality, Physical Location*), amber = Medium,
+  green = Low. Navy = reference (Purdue level, zone, standards). A blank red cell turns pink.
+- **Sheets:** *Asset Inventory, Zones, Conduits, Findings* (and *Changes* with `--baseline`) have navy tabs and take
+  your input. *Summary* and *Conversations* have grey tabs and are protected without a password, so nobody types over
+  them by mistake. The *Field Guide* explains every column, gives tips and holds the glossary.
+- **Two files:** the working sheets are in English only. `inventory_EN.xlsx` has the Field Guide in English and
+  `inventory_AR.xlsx` in Arabic; everything else is the same.
+- Every sheet prints on A4 landscape.
+
+<p align="center"><img src="docs/images/excel-assets.png" alt="Asset Inventory sheet" width="820"></p>
 <p align="center"><img src="docs/images/excel-zones.png" alt="Zones sheet" width="820"></p>
+<p align="center"><img src="docs/images/excel-field-guide-ar.png" alt="Field Guide sheet in Arabic" width="820"></p>
 
 ### What the demo finds
 
@@ -170,7 +183,7 @@ See [samples/README.md](samples/README.md) for everything in the demo capture.
 | You are | Start with | What you get |
 |---|---|---|
 | New to OT security | The sample report, then the browser page | A realistic plant to explore: what PLCs and HMIs look like on the wire, and what typical mistakes look like |
-| GRC, compliance or audit | `inventory.xlsx` | An asset register to complete, a zones sheet with a column for target security levels, a conduits sheet to review firewall rules, and findings tied to IEC 62443-3-3 and NCA OTCC |
+| GRC, compliance or audit | `inventory_EN.xlsx` or `inventory_AR.xlsx` | An asset register to complete, a zones sheet with a column for target security levels, a conduits sheet to review firewall rules, and findings tied to IEC 62443-3-3 and NCA OTCC |
 | OT security engineer | The CLI on approved captures | Fast passive discovery with evidence per device, router-aware MAC handling, protocol operations (writes, downloads, stops) and change tracking |
 | Tool builder | `inventory.json` or the Python API | Clean data for a CMDB, a GRC platform or your own scripts |
 
@@ -193,7 +206,7 @@ See [samples/README.md](samples/README.md) for everything in the demo capture.
 | **OUI** | The first half of a MAC address, registered to the manufacturer. Used to name the vendor. |
 | **SPAN / mirror port** | A switch port that copies traffic to a sensor or laptop so it can be recorded. |
 
-The HTML report and the Excel workbook include a longer glossary in English and Arabic.
+The HTML report includes a longer glossary in English and Arabic, and the Excel Field Guide has it in its language.
 
 ## FAQ
 
@@ -224,7 +237,7 @@ risk assessment (IEC 62443-3-2) with the site's owners.
 | File | Contents |
 |---|---|
 | `report.html` | One self-contained page: summary, findings, zone diagram (SVG), sortable and filterable tables, glossary. Loads nothing from the internet. |
-| `inventory.xlsx` | Read me, Assets, Zones, Conduits, Findings, Conversations, Glossary (and Changes). Print-ready. |
+| `inventory_EN.xlsx`, `inventory_AR.xlsx` | Asset Inventory, Zones, Conduits, Findings (and Changes), Summary, Conversations, Field Guide. The same workbook with the Field Guide in English or Arabic. Print-ready. |
 | `assets.csv`, `zones.csv`, `conduits.csv`, `findings.csv`, `conversations.csv`, `changes.csv` | The same tables as CSV. |
 | `inventory.json` | Everything, for scripts. Also the input for `--baseline`. |
 | `report.md` | Summary with a Mermaid diagram that GitHub, GitLab and many wikis render. |
@@ -329,7 +342,7 @@ Related: [otcc-mapping](https://github.com/abbashuss95/otcc-mapping) (NCA OTCC a
 - **قائمة بالأجهزة:** الـ PLC والـ HMI ومحطات الهندسة والسيرفرات، مع الشركة المصنعة لكل جهاز، ودوره المقترح، وسبب الاقتراح.
 - **مسودة zones وconduits** حسب معيار IEC 62443، مع رسم واضح.
 - **ملاحظات بلغة بسيطة،** مثل "لابتوب من شبكة الشركة أرسل أمر كتابة مباشرة للـ PLC". كل ملاحظة فيها وش تسوي، ومربوطة بمتطلبات IEC 62443‑3‑3، وضوابط OTCC من الهيئة الوطنية للأمن السيبراني، وتقنيات MITRE ATT&CK for ICS.
-- **ملف Excel** يصلح بداية لسجل الأصول (asset register) لفريق GRC.
+- **ملف Excel** يصلح بداية لسجل الأصول (asset register) لفريق GRC، بنفس شكل ملف OT Asset Inventory في [ot-asset-register-kit](https://github.com/abbashuss95/ot-asset-register-kit): الأعمدة الرمادية من الترافيك، والملونة تعبيها في الموقع حسب الأولوية. أوراق العمل كلها إنجليزي، والشرح في ورقة Field Guide، والملف يطلع نسختين: `inventory_AR.xlsx` والشرح فيه عربي، و `inventory_EN.xlsx` والشرح فيه إنجليزي.
 - **مقارنة بين تسجيلين** تبيّن الأجهزة الجديدة والاتصالات الجديدة.
 
 التحليل passive بالكامل: الأداة تقرأ الملف بس، وما ترسل أي شي للشبكة.

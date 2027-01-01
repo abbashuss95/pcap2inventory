@@ -16,7 +16,7 @@ def test_demo_command_writes_every_output(tmp_path, capsys):
     assert main(["demo", "-o", str(out)]) == 0
     printed = capsys.readouterr().out
     assert "Engineering workstation" in printed and "report.html" in printed
-    for name in ("report.html", "report.md", "inventory.xlsx", "inventory.json", "assets.csv", "zones.csv",
+    for name in ("report.html", "report.md", "inventory_EN.xlsx", "inventory_AR.xlsx", "inventory.json", "assets.csv", "zones.csv",
                  "conduits.csv", "findings.csv", "conversations.csv"):
         assert (out / name).stat().st_size > 0, name
 
@@ -31,10 +31,11 @@ def test_demo_command_writes_every_output(tmp_path, capsys):
         rows = list(csv.DictReader(fh))
     assert {"ip", "mac_vendor", "suggested_role", "confidence", "suggested_zone"} <= set(rows[0])
 
-    wb = load_workbook(out / "inventory.xlsx")
-    assert wb.sheetnames == ["Read me", "Assets", "Zones", "Conduits", "Findings", "Conversations", "Glossary"]
-    headers = [c.value for c in wb["Assets"][1]]
-    assert "Suggested role" in headers and "Confirmed role" in headers
+    wb = load_workbook(out / "inventory_EN.xlsx")
+    assert wb.sheetnames == ["Asset Inventory", "Zones", "Conduits", "Findings", "Summary", "Conversations",
+                             "Field Guide"]
+    headers = [c.value for c in wb["Asset Inventory"][4]]
+    assert "Suggested Role" in headers and "Confirmed Role" in headers
 
     md = (out / "report.md").read_text(encoding="utf-8")
     assert "```mermaid" in md and "flowchart TB" in md

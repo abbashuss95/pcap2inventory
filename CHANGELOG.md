@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.3.0 - 2027-01
+
+- The Excel workbook now has the same layout as the OT Asset Inventory in
+  [ot-asset-register-kit](https://github.com/abbashuss95/ot-asset-register-kit): Calibri 10, title in row 1, notes in
+  rows 2-3, headers in row 4 and data from row 5. Grey headers come from the traffic; the coloured columns are for you
+  to fill in on site, by priority (red High, amber Medium, green Low, navy reference). Blank red cells turn pink.
+- Sheets: *Asset Inventory, Zones, Conduits, Findings* (and *Changes*) with navy tabs; *Summary* and *Conversations*
+  with grey tabs, protected without a password; *Field Guide* last. The *Read me* and *Glossary* sheets are now part
+  of the Field Guide, which explains every column.
+- Two files instead of `inventory.xlsx`: `inventory_EN.xlsx` and `inventory_AR.xlsx`. The working sheets are in
+  English only; the Field Guide is in English or Arabic.
+- Asset Inventory columns use the inventory's names (Hostname, IP Address, Purdue Level as `L1 - Basic Control`...),
+  with new on-site columns Model and Physical Location, and drop-downs for Criticality, Target SL, Allowed?, Status and
+  Explained?.
+- Fixed: text from a capture that starts with `=` was stored as an Excel formula; control characters in device names
+  or identities stopped the Excel file from being written; very long member or endpoint lists could pass Excel's cell
+  limit. A CSV with no rows (for example `conduits.csv` when no conduit was seen) now keeps its header line.
+
 ## 0.2.0 - 2026-12
 
 - Findings now list related NCA OTCC-1:2022 controls and MITRE ATT&CK for ICS techniques, in every output.
